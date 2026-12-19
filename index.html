@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montreal Trip · Dec 26 to 29</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e6e1d8;
+    --accent:#b3261e; --accent-soft:#fbe9e7; --ok:#1f7a4d; --ok-soft:#e3f4ea; --warn:#b26a00; --warn-soft:#fff3dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:110px}
+  header{background:linear-gradient(135deg,#1d2330,#3a2a2a);color:#fff;padding:28px 18px 22px}
+  header .wrap{max-width:760px;margin:0 auto}
+  header small{letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-size:12px}
+  header h1{margin:6px 0 6px;font-size:28px;line-height:1.15}
+  header p{margin:0;opacity:.9;font-size:15px}
+  .how{max-width:760px;margin:16px auto 0;padding:0 14px}
+  .how ol{margin:0;padding:14px 16px 14px 34px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px}
+  .how li{margin:3px 0}
+  main{max-width:760px;margin:0 auto;padding:6px 14px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+  .day-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .day-head h2{margin:0;font-size:19px}
+  .day-head span{color:var(--muted);font-size:13px;text-align:right}
+  .fixed{margin:0;padding:10px 16px;background:#faf8f4;border-bottom:1px solid var(--line);font-size:13.5px;color:#444}
+  .slot{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .slot:last-child{border-bottom:0}
+  .slot h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#cfc6b8}
+  .opt input{margin-top:3px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .t{font-weight:600;font-size:15px}
+  .opt .d{font-size:13.5px;color:#4b5563;margin-top:2px}
+  .opt .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1ede6;color:#555}
+  .tag.price{background:#1d2330;color:#fff}
+  .tag.free{background:var(--ok-soft);color:var(--ok)}
+  .tag.note{background:var(--warn-soft);color:var(--warn)}
+  .opt-body{flex:1}
+  .summary{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:16px}
+  .summary h2{margin:0 0 10px;font-size:19px}
+  .summary table{width:100%;border-collapse:collapse;font-size:14px}
+  .summary td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .summary td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+  .summary tr.total td{font-weight:700;border-bottom:0;font-size:15px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+  .primary{background:var(--accent);color:#fff}
+  .ghost{background:#efeae2;color:var(--ink)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:10px 14px}
+  .bar .wrap{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar .num{font-size:22px;font-weight:800}
+  .bar .lbl{font-size:12px;color:var(--muted)}
+  .meter{flex:1;height:10px;background:#eee;border-radius:99px;overflow:hidden;position:relative}
+  .meter i{display:block;height:100%;background:var(--ok);transition:width .25s,background .25s}
+  .status{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .status.ok{background:var(--ok-soft);color:var(--ok)}
+  .status.warn{background:var(--warn-soft);color:var(--warn)}
+  .status.over{background:var(--accent-soft);color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{max-width:760px;margin:10px auto 0;padding:0 14px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <small>Road trip for two</small>
+  <h1>Montreal · Dec 26 to 29, 2026</h1>
+  <p>Dates are set. Everything else is a menu. Pick what you want for each day and the budget updates live.</p>
+</div></header>
+
+<div class="how"><ol>
+  <li>Choose a hotel, then tap one option in each section below.</li>
+  <li>Watch the bar at the bottom: it shows your cost <b>per person</b> against the $700 cap.</li>
+  <li>Hit <b>Share my picks</b> at the end to copy a link with your choices.</li>
+</ol></div>
+
+<main id="app"></main>
+
+<section class="summary" style="max-width:760px;margin:16px auto;width:calc(100% - 28px)">
+  <h2>Your plan</h2>
+  <table id="sumTable"></table>
+  <div class="btns">
+    <button class="primary" id="shareBtn">Share my picks</button>
+    <button class="ghost" id="resetBtn">Reset to suggested plan</button>
+  </div>
+</section>
+
+<footer>
+  All prices in CAD, per person, incl. tax and tip, estimated Dec 2026. Hotel, tubing and club prices move during the holidays, so confirm before booking. Fixed per person: gas ~$68, metro and misc ~$13.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="num" id="total">$0</div><div class="lbl">per person</div></div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="status" id="status">Under budget</div>
+</div></div>
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+const CAP = 700;
+const FIXED = 68 + 13; // gas + metro/misc per person
+
+// cost = per person, CAD
+const plan = [
+  { id:"hotel", title:"Hotel", sub:"3 nights, Sat to Tue", fixed:"Breakfast and parking details are included in each option. Cost shown is your share for all 3 nights incl. tax and parking.",
+    slots:[
+      { id:"hotel", label:"Where we stay", opts:[
+        {id:"ithq", t:"Hôtel de l'ITHQ", d:"4-star hotel run by Quebec's hospitality school. Plateau, metro on site, walk to L'Express and La Banquise.", cost:368, tags:["Free buffet breakfast","Parking $20/day","Top pick"]},
+        {id:"phillips", t:"Le Square Phillips Hôtel & Suites", d:"Downtown, steps from the Christmas market. Big rooms, rooftop indoor pool.", cost:355, tags:["Free breakfast","Valet parking"]},
+        {id:"hyatt", t:"Hyatt Place Downtown", d:"Latin Quarter, direct metro. Simple and reliable.", cost:328, tags:["Parking $29/day","Height limit 1.70 m"]},
+        {id:"petit", t:"Le Petit Hôtel (Old Montreal)", d:"Boutique, MICHELIN Key. Cobblestone streets outside the door.", cost:650, tags:["Free breakfast","Valet ~$55/night","Splurge"]}
+      ]}
+    ]},
+  { id:"d1", title:"Sat Dec 26", sub:"Drive day + night out", fixed:"8 AM leave Brampton · lunch in Kingston · gas up in Cornwall · arrive ~2:30 PM and park for the trip.",
+    slots:[
+      { id:"d1pm", label:"Afternoon", opts:[
+        {id:"market", t:"Grand Marché de Noël + skating", d:"Chalets, mulled wine, lights at Place des Festivals. Free rink right beside it.", cost:10, tags:["Open to 10 PM"]},
+        {id:"rest", t:"Chill at the hotel", d:"Recover from the 6-hour drive. Pool if your hotel has one.", cost:0, tags:[]}
+      ]},
+      { id:"d1din", label:"Dinner", opts:[
+        {id:"timeout", t:"Time Out Market", d:"Food hall in the Eaton Centre with stalls from top local chefs. Easy and fun.", cost:23, tags:["No reservation"]},
+        {id:"cappello", t:"Cappello (44th floor)", d:"Modern Italian with a night view over the whole city. The big Instagram dinner.", cost:85, tags:["Skyline view","Book on OpenTable"]},
+        {id:"hiatus", t:"Hiatus (46th floor)", d:"Highest dining room in Montreal. Reviews say the view beats the food.", cost:120, tags:["Skyline view","Pricey"]}
+      ]},
+      { id:"d1night", label:"Late night", opts:[
+        {id:"none", t:"Early night", d:"Long drive today. Save energy for Sunday.", cost:0, tags:[]},
+        {id:"palazo", t:"Nightclub: Palazo", d:"High-energy club on Saint-Laurent with themed parties, bottle service and tables. Guestlist or tables: 514-458-8088.", cost:45, tags:["Cover + drinks, estimate","Confirm it's open (was renovating)"]},
+        {id:"muzique", t:"Nightclub: Muzique", d:"Posh downtown club with 2 dance floors and DJs. Same upscale vibe as Palazo.", cost:50, tags:["Cover + drinks, estimate","Dress code"]},
+        {id:"voute", t:"Nightclub: La Voûte (Old Montreal)", d:"Club inside the old bank vault of Montreal's first skyscraper. Dressy crowd.", cost:45, tags:["Cover + drinks, estimate","Dress code"]},
+        {id:"soubois", t:"Nightclub: Soubois", d:"Restaurant, bar and club set in an underground forest downtown. Dinner turns into a party.", cost:55, tags:["Cover + drinks, estimate","Book ahead"]},
+        {id:"crescent", t:"Bar hop on Crescent Street", d:"Downtown's main strip of bars and clubs. Walk in, walk out, no plan needed.", cost:35, tags:["Drinks, estimate"]}
+      ]}
+    ]},
+  { id:"d2", title:"Sun Dec 27", sub:"Explore day", fixed:"Breakfast at the hotel if included. Cappello and Hiatus are closed Sundays.",
+    slots:[
+      { id:"d2day", label:"Main activity", opts:[
+        {id:"plateau", t:"Plateau, Mile End and Mount Royal", d:"St-Viateur bagels, colourful staircases, Kondiaronk lookout, skating at Beaver Lake.", cost:10, tags:["Mostly free","Classic skyline photo"]},
+        {id:"oratory", t:"Saint Joseph's Oratory + Mount Royal", d:"Montreal's giant domed church on the side of Mount Royal, with city views from the steps. Free entry, open 6:30 AM to 9 PM. Nativity scene exhibit inside (10 AM to 4:30 PM). Walk over to the Kondiaronk lookout after.", cost:5, tags:["Free entry","Metro Côte-des-Neiges"]},
+        {id:"biodome", t:"Biodôme at Olympic Park", d:"Walk through 5 ecosystems of the Americas: rainforest, Arctic, penguins and more. Warm inside. Planetarium is next door.", cost:26, tags:["Planetarium +$25.50","Confirm holiday hours"]},
+        {id:"tubing", t:"Optional day trip: snow tubing at Saint-Sauveur", d:"1 hour north by car. 4-hour tubing block on lit slides. No skill needed.", cost:55, tags:["Drive ~1 hr","Ticket ~$38 + tax + gas"]},
+        {id:"bota", t:"Bota Bota floating spa", d:"Nordic spa on a boat in the Old Port. Hot pools with a skyline view. 18+.", cost:105, tags:["Relaxing","Book ahead"]}
+      ]},
+      { id:"d2lunch", label:"Lunch", opts:[
+        {id:"schwartz", t:"Schwartz's Deli", d:"Legendary smoked meat sandwich. Go mid-afternoon to dodge the line.", cost:28, tags:["Iconic"]},
+        {id:"lodge", t:"Lunch in Saint-Sauveur village", d:"Pick this if you do the tubing trip.", cost:25, tags:[]}
+      ]},
+      { id:"d2din", label:"Dinner", opts:[
+        {id:"lexpress", t:"L'Express", d:"Parisian bistro, checkerboard floor, mirrors, zinc bar. Very photogenic, Michelin Bib Gourmand.", cost:58, tags:["Book by phone"]},
+        {id:"monarque", t:"Monarque (Old Montreal)", d:"Stunning grand dining room, French. Brasserie side is cheaper.", cost:110, tags:["Splurge","Confirm open"]},
+        {id:"banquise", t:"La Banquise", d:"Poutine institution, open 24h.", cost:23, tags:["Cheap and fun"]}
+      ]}
+    ]},
+  { id:"d3", title:"Mon Dec 28", sub:"Old Montreal day", fixed:"Breakfast at the hotel if included.",
+    slots:[
+      { id:"d3am", label:"Morning", opts:[
+        {id:"oldmtl", t:"Old Montreal walk", d:"Place d'Armes, rue Saint-Paul, Place Jacques-Cartier, Old Port waterfront.", cost:0, tags:["Free"]},
+        {id:"wheel", t:"Old Montreal + La Grande Roue", d:"Same walk plus the heated observation wheel over the port.", cost:34, tags:["Views"]},
+        {id:"notredame", t:"Notre-Dame Basilica (day visit) + Old Montreal", d:"See the famous blue and gold interior in daylight, then walk the old town. Skip this if you're doing AURA tonight.", cost:16, tags:["Ticket ~$16"]},
+        {id:"jeantalon", t:"Jean-Talon Market + Little Italy", d:"Big indoor-outdoor food market. Snack your way through cheese, maple and pastries.", cost:15, tags:["Snacks"]}
+      ]},
+      { id:"d3lunch", label:"Lunch", opts:[
+        {id:"cappellol", t:"Cappello lunch (44th floor)", d:"Same skyline view as dinner, lower price. Daylight photos.", cost:50, tags:["Skyline view","Book ahead"]},
+        {id:"olive", t:"Olive et Gourmando", d:"Famous Old Montreal café, cozy and always busy.", cost:35, tags:["No reservations"]},
+        {id:"timeoutl", t:"Time Out Market", d:"Quick and varied, near the Underground City.", cost:23, tags:[]}
+      ]},
+      { id:"d3pm", label:"Afternoon", opts:[
+        {id:"reso", t:"Underground City + Boxing Week shopping", d:"Kilometres of warm indoor walkways linking malls under downtown. Free to wander.", cost:0, tags:["Free","Warm"]},
+        {id:"biodome3", t:"Biodôme (if you skipped it Sunday)", d:"Five ecosystems under one roof at Olympic Park.", cost:26, tags:["Confirm holiday hours"]},
+        {id:"resthotel", t:"Rest at the hotel", d:"Recharge before the evening.", cost:0, tags:[]}
+      ]},
+      { id:"d3eve", label:"Evening", opts:[
+        {id:"aura", t:"AURA at Notre-Dame Basilica", d:"Light and music show inside the basilica. Highlight of the trip.", cost:39, tags:["Book on Fever","Monday price"]},
+        {id:"marketnight", t:"Christmas market at night", d:"Back to Place des Festivals when the lights are on.", cost:10, tags:["Open to 10 PM"]}
+      ]},
+      { id:"d3din", label:"Dinner", opts:[
+        {id:"banquise3", t:"La Banquise", d:"Poutine institution, open 24h.", cost:23, tags:["Cheap and fun"]},
+        {id:"lexpress3", t:"L'Express", d:"If you didn't do it Sunday.", cost:58, tags:[]},
+        {id:"monarque3", t:"Monarque", d:"Grand French dining room in Old Montreal.", cost:110, tags:["Splurge"]}
+      ]}
+    ]},
+  { id:"d4", title:"Tue Dec 29", sub:"Drive home", fixed:"Breakfast, checkout by noon, leave ~11 AM, home ~6 PM.",
+    slots:[
+      { id:"d4food", label:"Before you go", opts:[
+        {id:"roadlunch", t:"Lunch stop in Kingston", d:"Break up the drive.", cost:13, tags:[]},
+        {id:"bagels", t:"Bagels to go + Kingston lunch", d:"Grab a dozen Fairmount bagels (open 24/7) for the road and home.", cost:20, tags:[]}
+      ]}
+    ]}
+];
+
+const defaults = {hotel:"ithq",d1pm:"market",d1din:"timeout",d1night:"none",d2day:"plateau",d2lunch:"schwartz",d2din:"lexpress",d3am:"oldmtl",d3lunch:"cappellol",d3pm:"reso",d3eve:"aura",d3din:"banquise3",d4food:"roadlunch"};
+let picks = {...defaults};
+
+// load picks from share link or saved
+try{
+  if(location.hash.length>1){
+    const p = JSON.parse(decodeURIComponent(atob(location.hash.slice(1))));
+    picks = {...defaults, ...p};
+  } else {
+    const s = localStorage.getItem("mtlPicks"); if(s) picks = {...defaults, ...JSON.parse(s)};
+  }
+}catch(e){}
+
+const $ = s => document.querySelector(s);
+const money = n => "$" + Math.round(n).toLocaleString();
+
+function render(){
+  const app = $("#app"); app.innerHTML = "";
+  plan.forEach(day=>{
+    const el = document.createElement("section"); el.className="day";
+    el.innerHTML = `<div class="day-head"><h2>${day.title}</h2><span>${day.sub}</span></div>` +
+      (day.fixed?`<p class="fixed">${day.fixed}</p>`:"");
+    day.slots.forEach(slot=>{
+      const s = document.createElement("div"); s.className="slot";
+      s.innerHTML = `<h3>${slot.label}</h3>`;
+      const opts = document.createElement("div"); opts.className="opts";
+      slot.opts.forEach(o=>{
+        const lab = document.createElement("label");
+        lab.className = "opt" + (picks[slot.id]===o.id?" sel":"");
+        const price = o.cost===0?`<span class="tag free">Free</span>`:`<span class="tag price">${money(o.cost)} pp</span>`;
+        lab.innerHTML = `<input type="radio" name="${slot.id}" value="${o.id}" ${picks[slot.id]===o.id?"checked":""}>
+          <div class="opt-body"><div class="t">${o.t}</div><div class="d">${o.d}</div>
+          <div class="meta">${price}${o.tags.map(t=>`<span class="tag ${/Book|Confirm|limit|estimate|Dress/.test(t)?"note":""}">${t}</span>`).join("")}</div></div>`;
+        lab.querySelector("input").addEventListener("change",()=>{picks[slot.id]=o.id;save();render();});
+        opts.appendChild(lab);
+      });
+      s.appendChild(opts); el.appendChild(s);
+    });
+    app.appendChild(el);
+  });
+  update();
+}
+
+function update(){
+  let total = FIXED; const rows=[];
+  plan.forEach(day=>day.slots.forEach(slot=>{
+    const o = slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
+    total += o.cost;
+    rows.push(`<tr><td><b>${day.title}</b> · ${slot.label}<br>${o.t}</td><td>${o.cost?money(o.cost):"Free"}</td></tr>`);
+  }));
+  rows.push(`<tr><td>Gas, metro and misc</td><td>${money(FIXED)}</td></tr>`);
+  rows.push(`<tr class="total"><td>Total per person</td><td>${money(total)}</td></tr>`);
+  $("#sumTable").innerHTML = rows.join("");
+  $("#total").textContent = money(total);
+  const pct = Math.min(100, total/CAP*100);
+  const m = $("#meter"); m.style.width = pct+"%";
+  const st = $("#status");
+  if(total<=650){st.className="status ok";st.textContent="Under budget";m.style.background="var(--ok)";}
+  else if(total<=CAP){st.className="status warn";st.textContent="Close to cap";m.style.background="var(--warn)";}
+  else{st.className="status over";st.textContent=money(total-CAP)+" over";m.style.background="var(--accent)";}
+}
+
+function save(){ try{localStorage.setItem("mtlPicks",JSON.stringify(picks));}catch(e){} }
+
+$("#shareBtn").addEventListener("click",()=>{
+  const url = location.href.split("#")[0] + "#" + btoa(encodeURIComponent(JSON.stringify(picks)));
+  const done = ()=>{const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600);};
+  try{ navigator.clipboard.writeText(url).then(done, ()=>{prompt("Copy this link:",url);}); }
+  catch(e){ prompt("Copy this link:",url); }
+});
+$("#resetBtn").addEventListener("click",()=>{picks={...defaults};save();history.replaceState(null,"",location.pathname);render();window.scrollTo({top:0,behavior:"smooth"});});
+
+render();
+</script>
+</body>
+</html>
