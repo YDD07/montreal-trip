@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montreal Trip · Plan &amp; Bookings</title>
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e6e1d8;
+    --accent:#b3261e; --accent-soft:#fbe9e7; --ok:#1f7a4d; --ok-soft:#e3f4ea; --warn:#b26a00; --warn-soft:#fff3dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:110px}
+  header{background:linear-gradient(135deg,#1d2330,#3a2a2a);color:#fff;padding:28px 18px 22px}
+  header .wrap{max-width:760px;margin:0 auto}
+  header small{letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-size:12px}
+  header h1{margin:6px 0 6px;font-size:28px;line-height:1.15}
+  header p{margin:0;opacity:.9;font-size:15px}
+  .how{max-width:760px;margin:16px auto 0;padding:0 14px}
+  .how ol{margin:0;padding:14px 16px 14px 34px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:14px}
+  .how li{margin:3px 0}
+  main{max-width:760px;margin:0 auto;padding:6px 14px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden}
+  .day-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .day-head h2{margin:0;font-size:19px}
+  .day-head span{color:var(--muted);font-size:13px;text-align:right}
+  .fixed{margin:0;padding:10px 16px;background:#faf8f4;border-bottom:1px solid var(--line);font-size:13.5px;color:#444}
+  .slot{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .slot:last-child{border-bottom:0}
+  .slot h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+  .opt:hover{border-color:#cfc6b8}
+  .opt input{margin-top:3px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+  .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .t{font-weight:600;font-size:15px}
+  .opt .d{font-size:13.5px;color:#4b5563;margin-top:2px}
+  .opt .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#f1ede6;color:#555}
+  .tag.price{background:#1d2330;color:#fff}
+  .tag.free{background:var(--ok-soft);color:var(--ok)}
+  .tag.photo{background:#e8eefc;color:#1d4ed8;text-decoration:none;font-weight:600}
+  .tag.travel{background:#eef2f7;color:#334155}
+  .tag.book{background:#fde7d6;color:#9a3412;text-decoration:none;font-weight:600}
+  .tag.note{background:var(--warn-soft);color:var(--warn)}
+  .opt-body{flex:1;min-width:0}
+  .pic{width:76px;height:76px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .pic svg{width:100%;height:100%;display:block}
+  @media(min-width:600px){.pic{width:96px;height:96px}}
+  .booked{padding:14px 16px}
+  .booked-top{display:flex;gap:12px;align-items:flex-start}
+  .booked .t{font-weight:700;font-size:16px}
+  .booked .d{font-size:13.5px;color:#4b5563;margin-top:2px}
+  .brk{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+  .brk th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;padding:4px 0}
+  .brk td{padding:7px 0;border-top:1px solid var(--line)}
+  .brk td:not(:first-child){text-align:right;white-space:nowrap;padding-left:8px}
+  .brk tr.tot td{font-weight:700}
+  .tabs{position:sticky;top:0;z-index:5;display:flex;background:#1d2330;padding:6px;gap:6px;justify-content:center}
+  .tabs a{color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px}
+  .tabs a.on{background:#fff;color:#1d2330}
+  .btnlink{display:inline-block;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:600}
+  .sub{margin:-4px 0 10px;color:var(--muted);font-size:13.5px}
+  .bk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+  .bk:last-child{border-bottom:0}
+  .bk .w{font-size:12px;color:var(--muted)}
+  .bk .n{font-weight:600}
+  .bk .h{font-size:13px;color:#4b5563;margin-top:2px}
+  .bk .amt{margin-left:auto;text-align:right;white-space:nowrap;font-size:13px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;text-decoration:none}
+  .pill.done{background:var(--ok-soft);color:var(--ok)}
+  .pill.todo{background:#fde7d6;color:#9a3412}
+  .pill.walk{background:#eef2f7;color:#334155}
+  .upd{margin:0;padding-left:18px;font-size:14px}
+  .upd li{margin:4px 0}
+  .upd b{color:var(--muted);font-weight:600;margin-right:6px}
+  .summary{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:16px}
+  .summary h2{margin:0 0 10px;font-size:19px}
+  .summary table{width:100%;border-collapse:collapse;font-size:14px}
+  .summary td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .summary td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+  .summary tr.total td{font-weight:700;border-bottom:0;font-size:15px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600}
+  .primary{background:var(--accent);color:#fff}
+  .ghost{background:#efeae2;color:var(--ink)}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);padding:10px 14px}
+  .bar .wrap{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar .num{font-size:22px;font-weight:800}
+  .bar .lbl{font-size:12px;color:var(--muted)}
+  .meter{flex:1;height:10px;background:#eee;border-radius:99px;overflow:hidden;position:relative}
+  .meter i{display:block;height:100%;background:var(--ok);transition:width .25s,background .25s}
+  .status{font-size:12.5px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .status.ok{background:var(--ok-soft);color:var(--ok)}
+  .status.warn{background:var(--warn-soft);color:var(--warn)}
+  .status.over{background:var(--accent-soft);color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{max-width:760px;margin:10px auto 0;padding:0 14px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+
+<nav class="tabs"><a href="index.html" id="navItin">Itinerary</a><a href="plan.html" class="on">Plan &amp; bookings</a></nav>
+<header><div class="wrap">
+  <small>Montreal · Dec 26 to 29, 2026</small>
+  <h1>Plan &amp; bookings</h1>
+  <p>Pick what you want for each day. Costs, what still needs booking and the latest updates are all on this page. The itinerary page follows your picks.</p>
+</div></header>
+
+<div class="how"><ol>
+  <li>The hotel is booked. Tap one option in each section below. Walk and drive times are from the hotel.</li>
+  <li>Watch the bar at the bottom: it shows your cost <b>per person</b> against the $700 cap.</li>
+  <li>Tap <b>Photos &amp; map</b> on any spot to see pictures and where it is.</li>
+  <li>Hit <b>Share my picks</b> at the end to copy a link with your choices.</li>
+</ol></div>
+
+<main id="app"></main>
+
+<section class="summary" style="max-width:760px;margin:16px auto;width:calc(100% - 28px)">
+  <h2>Your plan</h2>
+  <table id="sumTable"></table>
+  <div class="btns">
+    <button class="primary" id="shareBtn">Share my picks</button>
+    <a class="ghost btnlink" id="itinBtn" href="index.html">See the itinerary</a>
+    <button class="ghost" id="resetBtn">Reset to suggested plan</button>
+  </div>
+</section>
+
+<section class="summary" style="max-width:760px;margin:16px auto;width:calc(100% - 28px)">
+  <h2>Bookings checklist</h2>
+  <p class="sub">Everything in your current plan, with what's booked and what still needs booking.</p>
+  <div id="bookList"></div>
+</section>
+
+<section class="summary" style="max-width:760px;margin:16px auto;width:calc(100% - 28px)">
+  <h2>Updates</h2>
+  <ul class="upd" id="updates"></ul>
+</section>
+
+<footer>
+  All prices in CAD, per person, incl. tax and tip, estimated Dec 2026. Hotel, tubing and club prices move during the holidays, so confirm before booking. Fixed per person: gas ~$68, metro and misc ~$13.
+</footer>
+
+<div class="bar"><div class="wrap">
+  <div><div class="num" id="total">$0</div><div class="lbl">per person</div></div>
+  <div class="meter"><i id="meter"></i></div>
+  <div class="status" id="status">Under budget</div>
+</div></div>
+<div class="toast" id="toast">Link copied</div>
+
+<script src="data.js"></script>
+<script>
+
+function render(){
+  const app = $("#app"); app.innerHTML = "";
+  plan.forEach(day=>{
+    const el = document.createElement("section"); el.className="day";
+    el.innerHTML = `<div class="day-head"><h2>${day.title}</h2><span>${day.sub}</span></div>` +
+      (day.fixed?`<p class="fixed">${day.fixed}</p>`:"") + (day.html?HOTEL_HTML():"");
+    day.slots.forEach(slot=>{
+      const s = document.createElement("div"); s.className="slot";
+      s.innerHTML = `<h3>${slot.label}</h3>`;
+      const opts = document.createElement("div"); opts.className="opts";
+      slot.opts.forEach(o=>{
+        const lab = document.createElement("label");
+        lab.className = "opt" + (picks[slot.id]===o.id?" sel":"");
+        const price = o.cost===0?`<span class="tag free">Free</span>`:`<span class="tag price">${money(o.cost)} pp</span>`;
+        lab.innerHTML = `<input type="radio" name="${slot.id}" value="${o.id}" ${picks[slot.id]===o.id?"checked":""}>
+          <div class="pic">${ART(o.id)}</div><div class="opt-body"><div class="t">${o.t}</div><div class="d">${o.d}</div>
+          <div class="meta">${price}${TRAVEL[o.id]?`<span class="tag travel">${TRAVEL[o.id]}</span>`:""}${RESERVE[o.id]?`<a class="tag book" target="_blank" rel="noopener" href="${RESERVE[o.id]}" onclick="event.stopPropagation()">${RESERVE[o.id].startsWith("tel")?"Call to book":"Check tables"}</a>`:""}${PLACES[o.id]?`<a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[o.id])}" onclick="event.stopPropagation()">Photos &amp; map</a>`:""}${o.tags.map(t=>`<span class="tag ${/Book|Confirm|limit|estimate|Dress/.test(t)?"note":""}">${t}</span>`).join("")}</div></div>`;
+        lab.querySelector("input").addEventListener("change",()=>{picks[slot.id]=o.id;save();render();});
+        opts.appendChild(lab);
+      });
+      s.appendChild(opts); el.appendChild(s);
+    });
+    app.appendChild(el);
+  });
+  update();
+}
+
+function update(){
+  let total = FIXED; const rows=[];
+  plan.forEach(day=>day.slots.forEach(slot=>{
+    const o = slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
+    total += o.cost;
+    rows.push(`<tr><td><b>${day.title}</b> · ${slot.label}<br>${o.t}</td><td>${o.cost?money(o.cost):"Free"}</td></tr>`);
+  }));
+  rows.unshift(`<tr><td><b>Hotel</b> · Le Cantlie Suites, 3 nights + parking</td><td>${money2(HOTEL_PP)}</td></tr>`);
+  rows.push(`<tr><td>Gas, metro and misc</td><td>${money(FIXED-HOTEL_PP)}</td></tr>`);
+  rows.push(`<tr class="total"><td>Total per person</td><td>${money(total)}</td></tr>`);
+  $("#sumTable").innerHTML = rows.join("");
+  renderBookings();
+  $("#total").textContent = money(total);
+  const pct = Math.min(100, total/CAP*100);
+  const m = $("#meter"); m.style.width = pct+"%";
+  const st = $("#status");
+  if(total<=650){st.className="status ok";st.textContent="Under budget";m.style.background="var(--ok)";}
+  else if(total<=CAP){st.className="status warn";st.textContent="Close to cap";m.style.background="var(--warn)";}
+  else{st.className="status over";st.textContent=money(total-CAP)+" over";m.style.background="var(--accent)";}
+}
+
+
+
+function renderBookings(){
+  const items=[];
+  items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Hotel</div><div class="n">Hotel Le Cantlie Suites, 3 nights + parking</div><span class="pill done">Booked ✓</span><div class="h">Room paid ${money2(HOTEL_TOTAL)}. Valet parking ~${money2(PARK_TOTAL)} paid at the hotel.</div></div><div class="amt"><b>${money2(HOTEL_PP)}</b> pp<br>${money2(HOTEL_PP*2)} for 2</div></div>`);
+  plan.forEach(day=>day.slots.forEach(slot=>{
+    const o=slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
+    const b=BOOK[o.id];
+    const pill=b?`<a class="pill todo" target="_blank" rel="noopener" href="${b.link}">To book ↗</a>`:`<span class="pill walk">No booking needed</span>`;
+    items.push(`<div class="bk"><div><div class="w">${day.title} · ${slot.label}</div><div class="n">${o.t}</div>${pill}${b?`<div class="h">${b.how}</div>`:""}</div><div class="amt"><b>${o.cost?money(o.cost):"Free"}</b>${o.cost?" pp<br>"+money(o.cost*2)+" for 2":""}</div></div>`);
+  }));
+  $("#bookList").innerHTML=items.join("");
+  const it=$("#itinBtn"), nv=$("#navItin"); const h="index.html"+shareHash(); if(it) it.href=h; if(nv) nv.href=h;
+}
+$("#updates").innerHTML = UPDATES.map(([d,t])=>`<li><b>${d}</b>${t}</li>`).join("");
+$("#shareBtn").addEventListener("click",()=>{
+  const url = location.href.split("#")[0] + shareHash();
+  const done = ()=>{const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600);};
+  try{ navigator.clipboard.writeText(url).then(done, ()=>{prompt("Copy this link:",url);}); }
+  catch(e){ prompt("Copy this link:",url); }
+});
+$("#resetBtn").addEventListener("click",()=>{picks={...defaults};save();history.replaceState(null,"",location.pathname);render();window.scrollTo({top:0,behavior:"smooth"});});
+
+render();
+</script>
+</body>
+</html>
