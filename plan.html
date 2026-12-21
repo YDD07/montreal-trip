@@ -67,6 +67,10 @@
   .bk .n{font-weight:600}
   .bk .h{font-size:13px;color:#4b5563;margin-top:2px}
   .bk .amt{margin-left:auto;text-align:right;white-space:nowrap;font-size:13px}
+  .mini{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#efeae2;margin-left:4px}
+  .mini.go{background:#1d2330;color:#fff}
+  .tag.lock{background:#1d2330;color:#fff;font-size:10.5px;vertical-align:middle;letter-spacing:.04em}
+  .opt.locked{cursor:default}
   .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;text-decoration:none}
   .pill.done{background:var(--ok-soft);color:var(--ok)}
   .pill.todo{background:#fde7d6;color:#9a3412}
@@ -109,7 +113,7 @@
 </div></header>
 
 <div class="how"><ol>
-  <li>The hotel is booked. Tap one option in each section below. Walk and drive times are from the hotel.</li>
+  <li>The hotel and the Christmas market are locked in. Tap one option in each other section. When you book something, hit <b>Mark as booked</b> in the checklist and the itinerary updates. Walk and drive times are from the hotel.</li>
   <li>Watch the bar at the bottom: it shows your cost <b>per person</b> against the $700 cap.</li>
   <li>Tap <b>Photos &amp; map</b> on any spot to see pictures and where it is.</li>
   <li>Hit <b>Share my picks</b> at the end to copy a link with your choices.</li>
@@ -162,6 +166,13 @@ function render(){
       const s = document.createElement("div"); s.className="slot";
       s.innerHTML = `<h3>${slot.label}</h3>`;
       const opts = document.createElement("div"); opts.className="opts";
+      if(slot.locked){
+        const o=slot.opts[0];
+        s.innerHTML = `<h3>${slot.label} <span class="tag lock">Locked in</span></h3>`;
+        const c=document.createElement("div"); c.className="opt sel locked";
+        c.innerHTML=`<div class="pic">${ART(o.id)}</div><div class="opt-body"><div class="t">${o.t}</div><div class="d">${o.d}</div><div class="meta">${o.cost?`<span class="tag price">${money(o.cost)} pp</span>`:`<span class="tag free">Free</span>`}${TRAVEL[o.id]?`<span class="tag travel">${TRAVEL[o.id]}</span>`:""}${o.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`;
+        opts.appendChild(c); s.appendChild(opts); el.appendChild(s); return;
+      }
       slot.opts.forEach(o=>{
         const lab = document.createElement("label");
         lab.className = "opt" + (picks[slot.id]===o.id?" sel":"");
@@ -208,10 +219,13 @@ function renderBookings(){
   plan.forEach(day=>day.slots.forEach(slot=>{
     const o=slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
     const b=BOOK[o.id];
-    const pill=b?`<a class="pill todo" target="_blank" rel="noopener" href="${b.link}">To book ↗</a>`:`<span class="pill walk">No booking needed</span>`;
+    const done=isBooked(o.id);
+    const pill=!b?`<span class="pill walk">No booking needed</span>`:done?`<span class="pill done">Booked ✓</span> <button class="mini" data-unbook="${o.id}">Undo</button>`:`<a class="pill todo" target="_blank" rel="noopener" href="${b.link}">To book ↗</a> <button class="mini go" data-book="${o.id}">Mark as booked</button>`;
     items.push(`<div class="bk"><div><div class="w">${day.title} · ${slot.label}</div><div class="n">${o.t}</div>${pill}${b?`<div class="h">${b.how}</div>`:""}</div><div class="amt"><b>${o.cost?money(o.cost):"Free"}</b>${o.cost?" pp<br>"+money(o.cost*2)+" for 2":""}</div></div>`);
   }));
   $("#bookList").innerHTML=items.join("");
+  document.querySelectorAll("[data-book]").forEach(x=>x.onclick=()=>{picks._booked=[...new Set([...picks._booked,x.dataset.book])];save();update();});
+  document.querySelectorAll("[data-unbook]").forEach(x=>x.onclick=()=>{picks._booked=picks._booked.filter(i=>i!==x.dataset.unbook);save();update();});
   const it=$("#itinBtn"), nv=$("#navItin"); const h="index.html"+shareHash(); if(it) it.href=h; if(nv) nv.href=h;
 }
 $("#updates").innerHTML = UPDATES.map(([d,t])=>`<li><b>${d}</b>${t}</li>`).join("");
@@ -221,7 +235,7 @@ $("#shareBtn").addEventListener("click",()=>{
   try{ navigator.clipboard.writeText(url).then(done, ()=>{prompt("Copy this link:",url);}); }
   catch(e){ prompt("Copy this link:",url); }
 });
-$("#resetBtn").addEventListener("click",()=>{picks={...defaults};save();history.replaceState(null,"",location.pathname);render();window.scrollTo({top:0,behavior:"smooth"});});
+$("#resetBtn").addEventListener("click",()=>{picks={...defaults,_booked:picks._booked};save();history.replaceState(null,"",location.pathname);render();window.scrollTo({top:0,behavior:"smooth"});});
 
 render();
 </script>

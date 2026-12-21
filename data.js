@@ -10,7 +10,7 @@ const plan = [
   { id:"hotel", title:"Hotel (booked)", sub:"Sat Dec 26 to Tue Dec 29 · 3 nights", fixed:"", html:true, slots:[] },
   { id:"d1", title:"Sat Dec 26", sub:"Drive day + night out", fixed:"8 AM leave Brampton · lunch in Kingston · gas up in Cornwall · arrive ~2:30 PM and park for the trip.",
     slots:[
-      { id:"d1pm", label:"Afternoon", opts:[
+      { id:"d1pm", label:"Afternoon", locked:true, opts:[
         {id:"market", t:"Grand Marché de Noël + skating", d:"Chalets, mulled wine and lights at Place des Festivals, with a free skating rink right beside it. Free to walk around; you only pay for food and drinks.", cost:0, tags:["Free entry","Open to 10 PM Sat"]}
       ]},
       { id:"d1din", label:"Dinner", opts:[
@@ -143,23 +143,30 @@ const money2 = n => "$" + n.toLocaleString(undefined,{minimumFractionDigits:2,ma
 const TRAVEL = {"market": "Walk ~18 min \u00b7 Drive ~6 min", "timeout": "Walk ~10 min \u00b7 Drive ~5 min", "hiatus": "Walk ~10 min \u00b7 Drive ~5 min", "palazo": "Walk ~25 min \u00b7 Drive ~8 min", "muzique": "Walk ~30 min \u00b7 Drive ~9 min", "voute": "Walk ~25 min \u00b7 Drive ~8 min", "soubois": "Walk ~4 min \u00b7 Drive ~2 min", "crescent": "Walk ~6 min \u00b7 Drive ~2 min", "julep": "Drive ~15 min", "plateau": "Walk ~35 min \u00b7 Drive ~10 min", "oratory": "Walk ~45 min \u00b7 Drive ~10 min", "biodome": "Drive ~18 min", "tubing": "Drive ~60 min", "bota": "Walk ~30 min \u00b7 Drive ~10 min", "schwartz": "Walk ~35 min \u00b7 Drive ~10 min", "lodge": "Drive ~60 min", "lexpress": "Walk ~40 min \u00b7 Drive ~10 min", "monarque": "Walk ~25 min \u00b7 Drive ~8 min", "banquise": "Walk ~50 min \u00b7 Drive ~12 min", "oldmtl": "Walk ~30 min \u00b7 Drive ~10 min", "wheel": "Walk ~33 min \u00b7 Drive ~10 min", "notredame": "Walk ~25 min \u00b7 Drive ~8 min", "jeantalon": "Drive ~18 min", "olive": "Walk ~28 min \u00b7 Drive ~9 min", "timeoutl": "Walk ~10 min \u00b7 Drive ~5 min", "reso": "Walk ~6 min", "biodome3": "Drive ~18 min", "aura": "Walk ~25 min \u00b7 Drive ~8 min", "marketnight": "Walk ~18 min \u00b7 Drive ~6 min", "banquise3": "Walk ~50 min \u00b7 Drive ~12 min", "lexpress3": "Walk ~40 min \u00b7 Drive ~10 min", "monarque3": "Walk ~25 min \u00b7 Drive ~8 min", "julep4": "Drive ~15 min", "bagels": "Drive ~12 min"};
 const RESERVE = {"hiatus": "https://www.opentable.ca/s?term=Hiatus%20Montreal&dateTime=2026-12-26T19%3A00&covers=2", "monarque": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-27T19%3A30&covers=2", "monarque3": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-28T19%3A30&covers=2", "soubois": "https://www.opentable.ca/s?term=Soubois%20Montreal&dateTime=2026-12-26T20%3A00&covers=2", "lexpress": "tel:+15148455333", "lexpress3": "tel:+15148455333"};
 const defaults = {d1pm:"market",d1din:"timeout",d1night:"none",d2day:"plateau",d2lunch:"schwartz",d2din:"lexpress",d3am:"oldmtl",d3lunch:"olive",d3pm:"reso",d3eve:"aura",d3din:"banquise3",d4food:"roadlunch"};
-let picks = {...defaults};
-
-// load picks from share link or saved
-try{
-  if(location.hash.length>1){
-    const p = JSON.parse(decodeURIComponent(atob(location.hash.slice(1))));
-    picks = {...defaults, ...p};
-  } else {
-    const s = localStorage.getItem("mtlPicks"); if(s) picks = {...defaults, ...JSON.parse(s)};
-  }
-}catch(e){}
+// picks: one option per slot, plus _booked = ids marked as booked/confirmed
+function loadPicks(){
+  let p = {...defaults, _booked:[]};
+  try{
+    if(location.hash.length>1){
+      p = {...p, ...JSON.parse(decodeURIComponent(atob(location.hash.slice(1))))};
+      localStorage.setItem("mtlPicks", JSON.stringify(p));   // a shared link becomes this device's plan
+    } else {
+      const s = localStorage.getItem("mtlPicks"); if(s) p = {...p, ...JSON.parse(s)};
+    }
+  }catch(e){}
+  // locked slots always use their locked option
+  plan.forEach(day=>day.slots.forEach(s=>{ if(s.locked) p[s.id]=s.opts[0].id; }));
+  if(!Array.isArray(p._booked)) p._booked=[];
+  return p;
+}
+let picks = loadPicks();
+const isBooked = id => picks._booked.includes(id);
 
 const $ = s => document.querySelector(s);
 const money = n => "$" + Math.round(n).toLocaleString();
 
-function save(){ try{localStorage.setItem("mtlPicks",JSON.stringify(picks));}catch(e){} }
 const shareHash = () => "#" + btoa(encodeURIComponent(JSON.stringify(picks)));
+function save(){ try{localStorage.setItem("mtlPicks",JSON.stringify(picks));}catch(e){} try{history.replaceState(null,"",location.pathname+shareHash());}catch(e){} }
 
 // when each slot happens (itinerary page)
 const SLOT_TIME = {d1pm:"4:00 PM", d1din:"7:30 PM", d1night:"10:30 PM", d2day:"10:30 AM", d2lunch:"2:30 PM", d2din:"8:00 PM",
@@ -187,6 +194,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 20", "Christmas market locked in. Bookings can now be marked as done, and the itinerary follows them."],
   ["Dec 20", "Hotel booked: Le Cantlie Suites, Dec 26 to 29, $725.63 total."],
   ["Dec 20", "Cappello removed (no availability)."],
   ["Dec 20", "Christmas market locked in for Saturday afternoon (free)."],

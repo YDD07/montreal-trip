@@ -78,7 +78,7 @@ function ev(time, title, desc, id, quiet){
   const t = o ? o.t : title, d = o ? o.d : desc, key = o ? o.id : null;
   const tags = [];
   if(key && TRAVEL[key]) tags.push(`<span class="tag travel">${TRAVEL[key]}</span>`);
-  if(key && BOOK[key]) tags.push(`<a class="tag book" href="plan.html${shareHash()}">Needs booking</a>`);
+  if(key && BOOK[key]) tags.push(isBooked(key)?`<span class="tag done">Booked ✓</span>`:`<a class="tag book" href="plan.html${shareHash()}">Needs booking</a>`);
   if(key && PLACES[key]) tags.push(`<a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[key])}">Photos &amp; map</a>`);
   const art = key ? ART(key) : "";
   return `<li class="ev${quiet?" quiet":""}"><div class="time">${time}</div><div class="row">${art?`<div class="pic">${art}</div>`:""}<div><div class="t">${t}</div>${d?`<div class="d">${d}</div>`:""}${tags.length?`<div class="meta">${tags.join("")}</div>`:""}</div></div></li>`;
@@ -119,12 +119,18 @@ const DAYS = [
 
 function totalPP(){ let t=FIXED; plan.forEach(d=>d.slots.forEach(s=>{const o=s.opts.find(x=>x.id===picks[s.id]); if(o) t+=o.cost;})); return t; }
 
+function draw(){
 document.getElementById("hotel").innerHTML = `<div class="pic">${ART("cantlie")}</div><div><div class="t">Hotel Le Cantlie Suites <span class="tag done">Booked</span></div><div class="d">1110 Sherbrooke St W · Sat Dec 26 to Tue Dec 29 · Near the Fine Arts Museum, McGill and Mount Royal</div><div class="meta"><a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Hotel Le Cantlie Suites Montreal")}">Photos &amp; map</a></div></div>`;
 document.getElementById("days").innerHTML = DAYS.map(d=>`<section class="day"><div class="day-head"><h2>${d.title}</h2><span>${d.sub}</span></div><ol class="tl">${d.ev().join("")}</ol></section>`).join("");
 document.getElementById("pp").textContent = money(totalPP());
-let todo=0; plan.forEach(d=>d.slots.forEach(s=>{ if(BOOK[picks[s.id]]) todo++; }));
+let todo=0; plan.forEach(d=>d.slots.forEach(s=>{ if(BOOK[picks[s.id]] && !isBooked(picks[s.id])) todo++; }));
 document.getElementById("todo").textContent = todo;
 const h = "plan.html"+shareHash(); document.getElementById("planBtn").href=h; document.getElementById("navPlan").href=h;
+}
+draw();
+// refresh when coming back from the plan page or when picks change in another tab
+window.addEventListener("pageshow",()=>{picks=loadPicks();draw();});
+window.addEventListener("storage",()=>{picks=loadPicks();draw();});
 </script>
 </body>
 </html>
