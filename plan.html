@@ -220,7 +220,7 @@ function renderBookings(){
     const o=slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
     const b=BOOK[o.id];
     const done=isBooked(o.id);
-    const pill=!b?`<span class="pill walk">No booking needed</span>`:done?`<span class="pill done">Booked ✓</span> <button class="mini" data-unbook="${o.id}">Undo</button>`:`<a class="pill todo" target="_blank" rel="noopener" href="${b.link}">To book ↗</a> <button class="mini go" data-book="${o.id}">Mark as booked</button>`;
+    const pill=!b?`<span class="pill walk">No booking needed</span>`:done?`<span class="pill done">Booked ✓</span>${ALWAYS_BOOKED.includes(o.id)?"":` <button class="mini" data-unbook="${o.id}">Undo</button>`}`:`<a class="pill todo" target="_blank" rel="noopener" href="${b.link}">To book ↗</a> <button class="mini go" data-book="${o.id}">Mark as booked</button>`;
     items.push(`<div class="bk"><div><div class="w">${day.title} · ${slot.label}</div><div class="n">${o.t}</div>${pill}${b?`<div class="h">${b.how}</div>`:""}</div><div class="amt"><b>${o.cost?money(o.cost):"Free"}</b>${o.cost?" pp<br>"+money(o.cost*2)+" for 2":""}</div></div>`);
   }));
   $("#bookList").innerHTML=items.join("");
