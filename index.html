@@ -40,6 +40,8 @@
   .tag.price{background:#1d2330;color:#fff}
   .tag.free{background:var(--ok-soft);color:var(--ok)}
   .tag.photo{background:#e8eefc;color:#1d4ed8;text-decoration:none;font-weight:600}
+  .tag.travel{background:#eef2f7;color:#334155}
+  .tag.book{background:#fde7d6;color:#9a3412;text-decoration:none;font-weight:600}
   .tag.note{background:var(--warn-soft);color:var(--warn)}
   .opt-body{flex:1;min-width:0}
   .pic{width:76px;height:76px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -88,7 +90,7 @@
 </div></header>
 
 <div class="how"><ol>
-  <li>The hotel is booked. Tap one option in each section below.</li>
+  <li>The hotel is booked. Tap one option in each section below. Walk and drive times are from the hotel.</li>
   <li>Watch the bar at the bottom: it shows your cost <b>per person</b> against the $700 cap.</li>
   <li>Tap <b>Photos &amp; map</b> on any spot to see pictures and where it is.</li>
   <li>Hit <b>Share my picks</b> at the end to copy a link with your choices.</li>
@@ -129,12 +131,10 @@ const plan = [
   { id:"d1", title:"Sat Dec 26", sub:"Drive day + night out", fixed:"8 AM leave Brampton · lunch in Kingston · gas up in Cornwall · arrive ~2:30 PM and park for the trip.",
     slots:[
       { id:"d1pm", label:"Afternoon", opts:[
-        {id:"market", t:"Grand Marché de Noël + skating", d:"Chalets, mulled wine, lights at Place des Festivals. Free rink right beside it.", cost:10, tags:["Open to 10 PM"]},
-        {id:"rest", t:"Chill at the hotel", d:"Recover from the 6-hour drive. Pool if your hotel has one.", cost:0, tags:[]}
+        {id:"market", t:"Grand Marché de Noël + skating", d:"Chalets, mulled wine and lights at Place des Festivals, with a free skating rink right beside it. Free to walk around; you only pay for food and drinks.", cost:0, tags:["Free entry","Open to 10 PM Sat"]}
       ]},
       { id:"d1din", label:"Dinner", opts:[
         {id:"timeout", t:"Time Out Market", d:"Food hall in the Eaton Centre with stalls from top local chefs. Easy and fun.", cost:23, tags:["No reservation"]},
-        {id:"cappello", t:"Cappello (44th floor)", d:"Modern Italian with a night view over the whole city. The big Instagram dinner.", cost:85, tags:["Skyline view","Book on OpenTable"]},
         {id:"hiatus", t:"Hiatus (46th floor)", d:"Highest dining room in Montreal. Reviews say the view beats the food.", cost:120, tags:["Skyline view","Pricey"]}
       ]},
       { id:"d1night", label:"Late night", opts:[
@@ -175,7 +175,6 @@ const plan = [
         {id:"jeantalon", t:"Jean-Talon Market + Little Italy", d:"Big indoor-outdoor food market. Snack your way through cheese, maple and pastries.", cost:15, tags:["Snacks"]}
       ]},
       { id:"d3lunch", label:"Lunch", opts:[
-        {id:"cappellol", t:"Cappello lunch (44th floor)", d:"Same skyline view as dinner, lower price. Daylight photos.", cost:50, tags:["Skyline view","Book ahead"]},
         {id:"olive", t:"Olive et Gourmando", d:"Famous Old Montreal café, cozy and always busy.", cost:35, tags:["No reservations"]},
         {id:"timeoutl", t:"Time Out Market", d:"Quick and varied, near the Underground City.", cost:23, tags:[]}
       ]},
@@ -261,7 +260,9 @@ const HOTEL_HTML = () => `
     </table>
   </div>`;
 const money2 = n => "$" + n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const defaults = {d1pm:"market",d1din:"timeout",d1night:"none",d2day:"plateau",d2lunch:"schwartz",d2din:"lexpress",d3am:"oldmtl",d3lunch:"cappellol",d3pm:"reso",d3eve:"aura",d3din:"banquise3",d4food:"roadlunch"};
+const TRAVEL = {"market": "Walk ~18 min \u00b7 Drive ~6 min", "timeout": "Walk ~10 min \u00b7 Drive ~5 min", "hiatus": "Walk ~10 min \u00b7 Drive ~5 min", "palazo": "Walk ~25 min \u00b7 Drive ~8 min", "muzique": "Walk ~30 min \u00b7 Drive ~9 min", "voute": "Walk ~25 min \u00b7 Drive ~8 min", "soubois": "Walk ~4 min \u00b7 Drive ~2 min", "crescent": "Walk ~6 min \u00b7 Drive ~2 min", "julep": "Drive ~15 min", "plateau": "Walk ~35 min \u00b7 Drive ~10 min", "oratory": "Walk ~45 min \u00b7 Drive ~10 min", "biodome": "Drive ~18 min", "tubing": "Drive ~60 min", "bota": "Walk ~30 min \u00b7 Drive ~10 min", "schwartz": "Walk ~35 min \u00b7 Drive ~10 min", "lodge": "Drive ~60 min", "lexpress": "Walk ~40 min \u00b7 Drive ~10 min", "monarque": "Walk ~25 min \u00b7 Drive ~8 min", "banquise": "Walk ~50 min \u00b7 Drive ~12 min", "oldmtl": "Walk ~30 min \u00b7 Drive ~10 min", "wheel": "Walk ~33 min \u00b7 Drive ~10 min", "notredame": "Walk ~25 min \u00b7 Drive ~8 min", "jeantalon": "Drive ~18 min", "olive": "Walk ~28 min \u00b7 Drive ~9 min", "timeoutl": "Walk ~10 min \u00b7 Drive ~5 min", "reso": "Walk ~6 min", "biodome3": "Drive ~18 min", "aura": "Walk ~25 min \u00b7 Drive ~8 min", "marketnight": "Walk ~18 min \u00b7 Drive ~6 min", "banquise3": "Walk ~50 min \u00b7 Drive ~12 min", "lexpress3": "Walk ~40 min \u00b7 Drive ~10 min", "monarque3": "Walk ~25 min \u00b7 Drive ~8 min", "julep4": "Drive ~15 min", "bagels": "Drive ~12 min"};
+const RESERVE = {"hiatus": "https://www.opentable.ca/s?term=Hiatus%20Montreal&dateTime=2026-12-26T19%3A00&covers=2", "monarque": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-27T19%3A30&covers=2", "monarque3": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-28T19%3A30&covers=2", "soubois": "https://www.opentable.ca/s?term=Soubois%20Montreal&dateTime=2026-12-26T20%3A00&covers=2", "lexpress": "tel:+15148455333", "lexpress3": "tel:+15148455333"};
+const defaults = {d1pm:"market",d1din:"timeout",d1night:"none",d2day:"plateau",d2lunch:"schwartz",d2din:"lexpress",d3am:"oldmtl",d3lunch:"olive",d3pm:"reso",d3eve:"aura",d3din:"banquise3",d4food:"roadlunch"};
 let picks = {...defaults};
 
 // load picks from share link or saved
@@ -293,7 +294,7 @@ function render(){
         const price = o.cost===0?`<span class="tag free">Free</span>`:`<span class="tag price">${money(o.cost)} pp</span>`;
         lab.innerHTML = `<input type="radio" name="${slot.id}" value="${o.id}" ${picks[slot.id]===o.id?"checked":""}>
           <div class="pic">${ART(o.id)}</div><div class="opt-body"><div class="t">${o.t}</div><div class="d">${o.d}</div>
-          <div class="meta">${price}${PLACES[o.id]?`<a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[o.id])}" onclick="event.stopPropagation()">Photos &amp; map</a>`:""}${o.tags.map(t=>`<span class="tag ${/Book|Confirm|limit|estimate|Dress/.test(t)?"note":""}">${t}</span>`).join("")}</div></div>`;
+          <div class="meta">${price}${TRAVEL[o.id]?`<span class="tag travel">${TRAVEL[o.id]}</span>`:""}${RESERVE[o.id]?`<a class="tag book" target="_blank" rel="noopener" href="${RESERVE[o.id]}" onclick="event.stopPropagation()">${RESERVE[o.id].startsWith("tel")?"Call to book":"Check tables"}</a>`:""}${PLACES[o.id]?`<a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(PLACES[o.id])}" onclick="event.stopPropagation()">Photos &amp; map</a>`:""}${o.tags.map(t=>`<span class="tag ${/Book|Confirm|limit|estimate|Dress/.test(t)?"note":""}">${t}</span>`).join("")}</div></div>`;
         lab.querySelector("input").addEventListener("change",()=>{picks[slot.id]=o.id;save();render();});
         opts.appendChild(lab);
       });
