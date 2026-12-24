@@ -57,7 +57,7 @@
   <div class="stats">
     <div class="stat"><b>3 nights</b>Le Cantlie Suites</div>
     <div class="stat"><b>Rental car</b>Booked</div>
-    <div class="stat"><b id="pp">$0</b>per person, est.</div>
+    <div class="stat"><b id="pp">$0</b>per person (cap $850)</div>
     <div class="stat"><b id="todo">0</b>still to book</div>
   </div>
 </div></header>
@@ -70,7 +70,7 @@
 
 <footer>Times are a guide. Walk and drive times are from the hotel and don't include traffic or parking. Prices are estimates in CAD.</footer>
 
-<script src="data.js?v=20261224"></script>
+<script src="data.js?v=20261224b"></script>
 <script>
 const pick = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s.opts.find(o=>o.id===picks[id]) || s.opts[0]; };
 

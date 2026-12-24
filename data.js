@@ -1,5 +1,5 @@
 // Shared trip data for index.html (itinerary) and plan.html (plan & bookings)
-const CAP = 700;
+const CAP = 850;
 const HOTEL_TOTAL = 725.63;              // booked room total, 3 nights
 const PARK_TOTAL = 35*3*1.14975;         // valet $35/night + GST/QST, estimate
 const HOTEL_PP = (HOTEL_TOTAL + PARK_TOTAL)/2;
@@ -201,6 +201,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 24", "Budget cap raised to $850 per person."],
   ["Dec 24", "Rental car booked: Pearson pickup Sat Dec 26 8:30 AM, return Tue Dec 29 9:00 PM, $247.42 total. Gas budget set to $200."],
   ["Dec 20", "Figata booked for Sat Dec 26 at 8:45 PM. Restaurants rebalanced: mostly good-value spots, with Monarque kept as the one optional splurge."],
   ["Dec 20", "Christmas market locked in. Bookings can now be marked as done, and the itinerary follows them."],
