@@ -11,79 +11,108 @@ const FIXED = GAS_TOTAL/2 + RENTAL_TOTAL/2 + MISC_PP + HOTEL_PP; // per person
 // cost = per person, CAD
 const plan = [
   { id:"hotel", title:"Hotel (booked)", sub:"Sat Dec 26 to Tue Dec 29 · 3 nights", fixed:"", html:true, slots:[] },
-  { id:"d1", title:"Sat Dec 26", sub:"Drive day + night out", fixed:"8 AM leave Brampton · lunch in Kingston · gas up in Cornwall · arrive ~2:30 PM and park for the trip.",
+  { id:"d1", title:"Sat Dec 26", sub:"Drive day · Quartier des spectacles", fixed:"8:30 AM rental pickup at Pearson · lunch in Kingston · gas in Cornwall · ~3:30 PM arrive at the hotel.",
     slots:[
-      { id:"d1pm", label:"Afternoon", locked:true, opts:[
-        {id:"market", t:"Grand Marché de Noël + skating", d:"Chalets, mulled wine and lights at Place des Festivals, with a free skating rink right beside it. Free to walk around; you only pay for food and drinks.", cost:0, tags:["Free entry","Open to 10 PM Sat"]}
+      { id:"d1pm", label:"Afternoon · 4:00 PM", locked:true, opts:[
+        {id:"market", t:"Great Christmas Market + LUMINO light festival", d:"Both are on Place des Festivals and the Quartier des spectacles, side by side. Walk the 40 artisan chalets with mulled wine, then stay for LUMINO's free outdoor light installations once it gets dark (around 4:30 PM). Free skating rink at Esplanade Tranquille right there.", cost:0, tags:["Free","Market open to 10 PM Sat"]}
+      ]},
+      { id:"d1treat", label:"Before dinner · 7:00 PM", opts:[
+        {id:"icono1", t:"Iconoglace (Clark St)", d:"Montreal's most hyped soft-serve shop, right across from Esplanade Tranquille, 2 min from the market. Open until 10 PM.", cost:9, tags:["2 min from the market"]},
+        {id:"brasseurs1", t:"3 Brasseurs: seasonal beer", d:"Brewpub with house beers and a seasonal pint. Several downtown locations near the Quartier des spectacles.", cost:20, tags:["Drinks"]},
+        {id:"skip1", t:"Head back to the hotel and get ready", d:"Rest up before the 8:45 dinner.", cost:0, tags:[]}
       ]},
       { id:"d1din", label:"Dinner · 8:45 PM", locked:true, opts:[
         {id:"figata", t:"Figata (Saint-Henri)", d:"Booked. Lively Italian restaurant and bar: fresh pasta, polpette and cocktails, known for big portions at fair prices.", cost:60, tags:["Booked 8:45 PM","Estimate incl. tax and tip"]}
       ]},
-      { id:"d1night", label:"Late night", opts:[
+      { id:"d1night", label:"Late night · 10:45 PM", opts:[
         {id:"none", t:"Early night", d:"Long drive today. Save energy for Sunday.", cost:0, tags:[]},
-        {id:"palazo", t:"Nightclub: Palazo", d:"High-energy club on Saint-Laurent with themed parties, bottle service and tables. Guestlist or tables: 514-458-8088.", cost:45, tags:["Cover + drinks, estimate","Confirm it's open (was renovating)"]},
-        {id:"muzique", t:"Nightclub: Muzique", d:"Posh downtown club with 2 dance floors and DJs. Same upscale vibe as Palazo.", cost:50, tags:["Cover + drinks, estimate","Dress code"]},
-        {id:"voute", t:"Nightclub: La Voûte (Old Montreal)", d:"Club inside the old bank vault of Montreal's first skyscraper. Dressy crowd.", cost:45, tags:["Cover + drinks, estimate","Dress code"]},
-        {id:"soubois", t:"Nightclub: Soubois", d:"Restaurant, bar and club set in an underground forest downtown. Dinner turns into a party.", cost:55, tags:["Cover + drinks, estimate","Book ahead"]},
-        {id:"julep", t:"Late-night Orange Julep run", d:"The giant orange on Décarie, a Montreal icon since 1932. Creamy orange drink, poutine, hot dogs. Open until 3 to 4 AM, takeout only (eat in the car). ~15 min drive.", cost:12, tags:["Open late","Drive"]},
-        {id:"crescent", t:"Bar hop on Crescent Street", d:"Downtown's main strip of bars and clubs. Walk in, walk out, no plan needed.", cost:35, tags:["Drinks, estimate"]}
+        {id:"julep", t:"Late-night Orange Julep run", d:"The giant orange on Décarie, a Montreal icon. Creamy orange drink, poutine, hot dogs. Open late, takeout only.", cost:12, tags:["Open late","Drive"]},
+        {id:"palazo", t:"Nightclub: Palazo", d:"High-energy club on Saint-Laurent with themed parties and tables. Guestlist or tables: 514-458-8088.", cost:45, tags:["Cover + drinks, estimate","Confirm it's open"]},
+        {id:"muzique", t:"Nightclub: Muzique", d:"Posh downtown club with 2 dance floors and DJs.", cost:50, tags:["Cover + drinks, estimate","Dress code"]},
+        {id:"voute", t:"Nightclub: La Voûte (Old Montreal)", d:"Club inside the old bank vault of Montreal's first skyscraper.", cost:45, tags:["Cover + drinks, estimate","Dress code"]},
+        {id:"crescent", t:"Bar hop on Crescent Street", d:"Downtown's main strip of bars, 6 min walk from the hotel.", cost:35, tags:["Drinks, estimate"]}
       ]}
     ]},
-  { id:"d2", title:"Sun Dec 27", sub:"Explore day", fixed:"Breakfast at the hotel if included. Cappello and Hiatus are closed Sundays.",
+  { id:"d2", title:"Sun Dec 27", sub:"Mile End · Mount Royal · Oratory", fixed:"Everything today runs north to south across the mountain, so you drive one short loop: Mile End, then Mount Royal, then the Oratory, then dinner.",
     slots:[
-      { id:"d2day", label:"Main activity", opts:[
-        {id:"plateau", t:"Plateau, Mile End and Mount Royal", d:"St-Viateur bagels, colourful staircases, Kondiaronk lookout, skating at Beaver Lake.", cost:10, tags:["Mostly free","Classic skyline photo"]},
-        {id:"oratory", t:"Saint Joseph's Oratory + Mount Royal", d:"Montreal's giant domed church on the side of Mount Royal, with city views from the steps. Free entry, open 6:30 AM to 9 PM. Nativity scene exhibit inside (10 AM to 4:30 PM). Walk over to the Kondiaronk lookout after.", cost:5, tags:["Free entry","Metro Côte-des-Neiges"]},
-        {id:"biodome", t:"Biodôme at Olympic Park", d:"Walk through 5 ecosystems of the Americas: rainforest, Arctic, penguins and more. Warm inside. Planetarium is next door.", cost:26, tags:["Planetarium +$25.50","Confirm holiday hours"]},
-        {id:"tubing", t:"Optional day trip: snow tubing at Saint-Sauveur", d:"1 hour north by car. 4-hour tubing block on lit slides. No skill needed.", cost:55, tags:["Drive ~1 hr","Ticket ~$38 + tax + gas"]},
-        {id:"bota", t:"Bota Bota floating spa", d:"Nordic spa on a boat in the Old Port. Hot pools with a skyline view. 18+.", cost:105, tags:["Relaxing","Book ahead"]}
+      { id:"d2bfast", label:"Breakfast · 9:00 AM", opts:[
+        {id:"fairmount", t:"Fairmount Bagel", d:"Open 24/7. Grab a warm bag of sesame bagels and eat them straight out of the bag.", cost:8, tags:["Cheap","Iconic"]},
+        {id:"stviateur", t:"St-Viateur Bagel", d:"The other legendary bagel shop, 3 min walk from Café Olimpico.", cost:8, tags:["Cheap","Iconic"]},
+        {id:"arthurs2", t:"Arthur's Nosh Bar (brunch, Saint-Henri)", d:"Famous brunch: cottage cheese pancakes and latkes. Lines can be long and it's pricier, so go early. Opens 9 AM.", cost:40, tags:["Brunch","Get there at opening"]}
       ]},
-      { id:"d2lunch", label:"Lunch", opts:[
-        {id:"schwartz", t:"Schwartz's Deli", d:"Legendary smoked meat sandwich. Go mid-afternoon to dodge the line.", cost:28, tags:["Iconic"]},
-        {id:"campo", t:"Le Campo", d:"Portuguese-style fast food from the Ferreira group, steps from the hotel. Cheap and tasty.", cost:20, tags:["Cheap","2 min from hotel"]},
-        {id:"lodge", t:"Lunch in Saint-Sauveur village", d:"Pick this if you do the tubing trip.", cost:25, tags:[]}
+      { id:"d2coffee", label:"Coffee · 10:00 AM", opts:[
+        {id:"olimpico", t:"Café Olimpico: get the Remix", d:"Mile End institution. Order the signature Remix (people call it liquid tiramisu) and an almond croissant.", cost:12, tags:["Must try"]},
+        {id:"skip2", t:"Skip coffee", d:"", cost:0, tags:[]}
       ]},
-      { id:"d2din", label:"Dinner", opts:[
-        {id:"lexpress", t:"L'Express", d:"Parisian bistro, checkerboard floor, mirrors, zinc bar. Very photogenic, mains around the low $30s.", cost:58, tags:["Mid-range","Call to book"]},
-        {id:"thali", t:"Thali Cuisine Indienne", d:"Big Indian thali platters near Guy-Concordia. A chef favourite for eating well for under $15.", cost:20, tags:["Cheap","Near hotel"]},
-        {id:"banquise", t:"La Banquise", d:"Poutine institution since 1968, open 24h.", cost:23, tags:["Cheap and fun"]}
+      { id:"d2am", label:"Morning · 10:30 AM", locked:true, opts:[
+        {id:"mileend", t:"Mile End stroll + vintage shopping at RUSE", d:"Walk St-Viateur and Saint-Laurent. RUSE (5141 Saint-Laurent) is a sleek designer consignment and vintage shop; Seconde is a few doors up. Everything here is within a 10 min walk.", cost:0, tags:["Free to browse","All walkable"]}
+      ]},
+      { id:"d2lunch", label:"Lunch · 1:00 PM", opts:[
+        {id:"schwartz", t:"Schwartz's Deli", d:"Legendary smoked meat sandwich. 5 min drive down Saint-Laurent from Mile End.", cost:28, tags:["Iconic"]},
+        {id:"banquise", t:"La Banquise (poutine)", d:"Poutine institution since 1968, open 24h. 8 min drive from Mile End.", cost:23, tags:["Cheap and fun"]},
+        {id:"icono2", t:"Iconoglace Mile End (treat instead of lunch)", d:"50 Laurier W, right in Mile End. Pair it with leftover bagels.", cost:9, tags:["Cheap"]}
+      ]},
+      { id:"d2pm", label:"Afternoon · 2:30 PM", locked:true, opts:[
+        {id:"mountoratory", t:"Mount Royal lookout + Saint Joseph's Oratory", d:"Drive up to the Mount Royal parking (about 10 min), walk 10 min to the Kondiaronk Belvedere for the classic skyline photo. Then it's a 7 min drive to Saint Joseph's Oratory: free entry, huge dome, city views from the steps, nativity scene exhibit until 4:30 PM.", cost:5, tags:["Free entry","Parking ~$5"]}
+      ]},
+      { id:"d2din", label:"Dinner · 7:30 PM", opts:[
+        {id:"mano", t:"Mano Cornuto (Griffintown)", d:"Casual Italian with a big following: focaccia sandwiches, pesto pasta, burrata, tiramisu. Takes reservations.", cost:40, tags:["Good value","Reserve"]},
+        {id:"thali", t:"Thali Cuisine Indienne", d:"Big Indian thali platters near Guy-Concordia, 15 min walk from the hotel.", cost:20, tags:["Cheap","Near hotel"]},
+        {id:"brasseurs2", t:"3 Brasseurs", d:"Brewpub food (flammekueche, burgers) with seasonal beer. Walkable from the hotel.", cost:35, tags:["Mid-range"]},
+        {id:"lexpress", t:"L'Express", d:"Classic Parisian bistro, checkerboard floor, mains around the low $30s.", cost:58, tags:["Mid-range","Call to book"]}
       ]}
     ]},
-  { id:"d3", title:"Mon Dec 28", sub:"Old Montreal day", fixed:"Breakfast at the hotel if included.",
+  { id:"d3", title:"Mon Dec 28", sub:"Old Montreal · Old Port · downtown", fixed:"Park once near Old Montreal (or take a 10 min Uber) and do the whole morning on foot. Note: the Fine Arts Museum is closed Mondays, so it's on Tuesday.",
     slots:[
-      { id:"d3am", label:"Morning", opts:[
-        {id:"oldmtl", t:"Old Montreal walk", d:"Place d'Armes, rue Saint-Paul, Place Jacques-Cartier, Old Port waterfront.", cost:0, tags:["Free"]},
-        {id:"wheel", t:"Old Montreal + La Grande Roue", d:"Same walk plus the heated observation wheel over the port.", cost:34, tags:["Views"]},
-        {id:"notredame", t:"Notre-Dame Basilica (day visit) + Old Montreal", d:"See the famous blue and gold interior in daylight, then walk the old town. Skip this if you're doing AURA tonight.", cost:16, tags:["Ticket ~$16"]},
-        {id:"jeantalon", t:"Jean-Talon Market + Little Italy", d:"Big indoor-outdoor food market. Snack your way through cheese, maple and pastries.", cost:15, tags:["Snacks"]}
+      { id:"d3bfast", label:"Breakfast · 9:00 AM", opts:[
+        {id:"cafe3", t:"Coffee and croissants near the hotel", d:"Quick and cheap on Sherbrooke or Peel.", cost:10, tags:["Cheap","Near hotel"]},
+        {id:"arthurs3", t:"Arthur's Nosh Bar (brunch)", d:"Saint-Henri, 12 min drive. Go right at opening to skip the line.", cost:40, tags:["Brunch"]},
+        {id:"olive", t:"Olive et Gourmando (Old Montreal)", d:"Famous café right where your morning starts. Great breakfast sandwiches.", cost:30, tags:["In Old Montreal"]}
       ]},
-      { id:"d3lunch", label:"Lunch", opts:[
-        {id:"olive", t:"Olive et Gourmando", d:"Famous Old Montreal café, cozy and always busy. Great sandwiches.", cost:30, tags:["No reservations"]},
-        {id:"timeoutl", t:"Time Out Market", d:"Food hall with stalls from top local chefs. Lots of dishes under $20.", cost:23, tags:[]},
-        {id:"ciccio", t:"Ciccio's", d:"Affordable Italian comfort food in a retro downtown room: paninis, salads, antipasto.", cost:25, tags:["Good value"]}
+      { id:"d3am", label:"Morning · 10:00 AM", locked:true, opts:[
+        {id:"oldmtl", t:"Old Montreal + Old Port + Notre-Dame Basilica", d:"Walk Place d'Armes (Notre-Dame Basilica's front), rue Saint-Paul, Place Jacques-Cartier and Bonsecours Market, then down to the Old Port waterfront. All within a 15 min walk of each other.", cost:0, tags:["Free","All walkable"]}
       ]},
-      { id:"d3pm", label:"Afternoon", opts:[
-        {id:"reso", t:"Underground City + Boxing Week shopping", d:"Kilometres of warm indoor walkways linking malls under downtown. Free to wander.", cost:0, tags:["Free","Warm"]},
-        {id:"biodome3", t:"Biodôme (if you skipped it Sunday)", d:"Five ecosystems under one roof at Olympic Park.", cost:26, tags:["Confirm holiday hours"]},
-        {id:"resthotel", t:"Rest at the hotel", d:"Recharge before the evening.", cost:0, tags:[]}
+      { id:"d3wheel", label:"Late morning · 11:30 AM", opts:[
+        {id:"wheel", t:"La Grande Roue de Montréal", d:"Heated observation wheel at the Old Port, 5 min walk from Place Jacques-Cartier. Best views of the river and skyline.", cost:34, tags:["Views"]},
+        {id:"notredame", t:"Notre-Dame Basilica (inside)", d:"See the blue and gold interior in daylight. Skip if you're doing AURA tonight.", cost:16, tags:["Ticket"]},
+        {id:"skip3", t:"Keep wandering Old Montreal", d:"", cost:0, tags:["Free"]}
       ]},
-      { id:"d3eve", label:"Evening", opts:[
-        {id:"aura", t:"AURA at Notre-Dame Basilica", d:"Light and music show inside the basilica. Highlight of the trip.", cost:39, tags:["Book on Fever","Monday price"]},
-        {id:"marketnight", t:"Christmas market at night", d:"Back to Place des Festivals when the lights are on.", cost:10, tags:["Open to 10 PM"]}
+      { id:"d3lunch", label:"Lunch · 1:00 PM", opts:[
+        {id:"manol", t:"Mano Cornuto (Griffintown)", d:"10 min drive or 20 min walk from the Old Port. Focaccia sandwiches and pasta at fair prices.", cost:30, tags:["Good value"]},
+        {id:"timeoutl", t:"Time Out Market", d:"Food hall in the Eaton Centre, lots of dishes under $20.", cost:23, tags:[]},
+        {id:"ciccio", t:"Ciccio's", d:"Affordable Italian comfort food downtown.", cost:25, tags:["Good value"]}
       ]},
-      { id:"d3din", label:"Dinner", opts:[
-        {id:"banquise3", t:"La Banquise", d:"Poutine institution since 1968, open 24h. Huge menu of poutines.", cost:23, tags:["Cheap and fun"]},
-        {id:"lexpress3", t:"L'Express", d:"Classic Parisian bistro. Mains around the low $30s, so a nice dinner without a huge bill.", cost:58, tags:["Mid-range","Call to book"]},
-        {id:"lanzhou3", t:"Nouilles de Lan Zhou (Chinatown)", d:"Hand-pulled noodle soups, fast and filling. A local cheap-eats favourite.", cost:18, tags:["Cheap","No reservations"]},
-        {id:"monarque3", t:"Monarque (Old Montreal)", d:"Grand French dining room. Your one splurge night if you want it; the brasserie side is cheaper.", cost:110, tags:["Splurge","Reserve"]}
+      { id:"d3pm", label:"Afternoon · 2:30 PM", opts:[
+        {id:"effigy", t:"Downtown + Effigy Photo Booth", d:"Walk Sainte-Catherine and the Underground City for Boxing Week, and hit the Effigy photo booth for a strip of pics. I couldn't confirm its exact address, so check it on the map first.", cost:10, tags:["Cheap","Check location"]},
+        {id:"biodome3", t:"Biodôme", d:"Five ecosystems under one roof at Olympic Park. 18 min drive.", cost:26, tags:["Buy tickets online"]},
+        {id:"tubing", t:"Snow tubing at Saint-Sauveur", d:"1 hour north. Only works if you skip the Old Montreal lunch and leave by noon.", cost:55, tags:["Drive ~1 hr"]},
+        {id:"bota", t:"Bota Bota floating spa", d:"Nordic spa on a boat at the Old Port. 18+.", cost:105, tags:["Splurge","Book ahead"]},
+        {id:"resthotel", t:"Rest at the hotel", d:"", cost:0, tags:["Free"]}
+      ]},
+      { id:"d3eve", label:"Evening · 6:00 PM", opts:[
+        {id:"lumino2", t:"LUMINO at night (round 2)", d:"Free light installations across the Quartier des spectacles, 18 min walk from the hotel.", cost:0, tags:["Free"]},
+        {id:"aura", t:"AURA at Notre-Dame Basilica", d:"Light and music show inside the basilica.", cost:39, tags:["Book ahead"]}
+      ]},
+      { id:"d3din", label:"Dinner · 8:00 PM", opts:[
+        {id:"banquise3", t:"La Banquise", d:"Poutine institution, open 24h.", cost:23, tags:["Cheap and fun"]},
+        {id:"brasseurs3", t:"3 Brasseurs", d:"Brewpub food and seasonal beer, walkable from the hotel.", cost:35, tags:["Mid-range"]},
+        {id:"thali3", t:"Thali Cuisine Indienne", d:"Big thali platters, 15 min walk from the hotel.", cost:20, tags:["Cheap"]},
+        {id:"monarque3", t:"Monarque (Old Montreal)", d:"Grand French dining room. The one optional splurge.", cost:110, tags:["Splurge","Reserve"]}
       ]}
     ]},
-  { id:"d4", title:"Tue Dec 29", sub:"Drive home", fixed:"Breakfast, checkout by noon, leave ~11 AM, home ~6 PM.",
+  { id:"d4", title:"Tue Dec 29", sub:"Museum · Royalmount · drive home", fixed:"Breakfast, check out, then everything today is on the way out of the city. Car back at Pearson by 9:00 PM.",
     slots:[
-      { id:"d4food", label:"Before you go", opts:[
-        {id:"roadlunch", t:"Lunch stop in Kingston", d:"Break up the drive.", cost:13, tags:[]},
-        {id:"julep4", t:"Orange Julep on the way out + Kingston lunch", d:"Stop at the giant orange on Décarie as you leave the city. Grab an Orange Julep and a poutine for the road.", cost:25, tags:["Iconic","Opens 8 AM"]},
-        {id:"bagels", t:"Bagels to go + Kingston lunch", d:"Grab a dozen Fairmount bagels (open 24/7) for the road and home.", cost:20, tags:[]}
+      { id:"d4am", label:"Morning · 10:00 AM", opts:[
+        {id:"mmfa", t:"Montreal Museum of Fine Arts", d:"4 min walk from the hotel (1380 Sherbrooke W). The big Chiharu Shiota exhibition is on until Feb 14. Closed Mondays, open Tuesday.", cost:31, tags:["4 min walk","Free if 25 or under (check)"]},
+        {id:"shop4", t:"Downtown shopping on Sainte-Catherine", d:"Boxing Week sales, 5 min walk from the hotel.", cost:0, tags:["Free"]}
+      ]},
+      { id:"d4out", label:"On the way out · 12:30 PM", opts:[
+        {id:"both4", t:"Royalmount latte + Orange Julep", d:"Royalmount mall is right off Décarie and the 40, on your way out of the city: try the latte at Café à La Table (Level 2), then the Orange Julep is 5 min away.", cost:25, tags:["On the way out"]},
+        {id:"royal4", t:"Royalmount: Café à La Table latte", d:"Coffee and matcha spot on Level 2 of Royalmount. 15 min drive from the hotel, right on the way out.", cost:10, tags:["On the way out"]},
+        {id:"julep4", t:"Orange Julep only", d:"The giant orange on Décarie, on the way out.", cost:15, tags:["Iconic"]}
+      ]},
+      { id:"d4road", label:"Road dinner · ~5:00 PM", locked:true, opts:[
+        {id:"roaddin", t:"Dinner stop in Kingston", d:"About halfway home. Leaves plenty of time to fill the tank and return the car by 9 PM.", cost:20, tags:[]}
       ]}
     ]}
 ];
@@ -94,6 +123,11 @@ const ART = (()=>{
   const snow=`<rect y="86" width="100" height="14" fill="#f4f7fb"/>`;
   const stars=`<circle cx="15" cy="15" r="1" fill="#fff"/><circle cx="80" cy="12" r="1.2" fill="#fff"/><circle cx="60" cy="25" r=".8" fill="#fff"/><circle cx="30" cy="30" r=".8" fill="#fff"/>`;
   const k={
+    icecream:g("#ffd6e7","#fff0f6")+`<polygon points="38,56 62,56 50,92" fill="#d9a066"/><path d="M40 60 L60 60 M42 68 L58 68 M44 76 L56 76" stroke="#b07a43"/><circle cx="50" cy="46" r="15" fill="#fff6e8"/><path d="M36 46 q14 -22 28 0" fill="#ffb3c7"/><path d="M42 30 q8 -14 16 0 q-8 6 -16 0" fill="#fff6e8"/><circle cx="58" cy="40" r="2" fill="#e53935"/>`,
+    coffee:g("#f3e4d0","#e2c9a6")+`<rect x="30" y="44" width="34" height="34" rx="6" fill="#fff"/><path d="M64 52 h6 a6 6 0 0 1 0 14 h-6" stroke="#fff" stroke-width="4" fill="none"/><rect x="33" y="47" width="28" height="8" fill="#7a4a24"/><path d="M40 36 q4 -6 0 -12 M50 36 q4 -6 0 -12" stroke="#7a4a24" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="47" cy="82" rx="26" ry="4" fill="#c8a57e"/>`,
+    shop:g("#efe6f7","#d9c8ee")+`<rect x="14" y="40" width="72" height="48" fill="#fff"/><rect x="14" y="30" width="72" height="12" fill="#2d2d2d"/><text x="50" y="39" font-size="8" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="700">VINTAGE</text><line x1="24" y1="50" x2="76" y2="50" stroke="#888"/><path d="M30 50 v8 l-6 18 h16 l-6 -18z" fill="#c0392b"/><path d="M50 50 v8 l-7 18 h14 l-7 -18z" fill="#2e86c1"/><path d="M70 50 v8 l-6 18 h12 l-6 -18z" fill="#f1c40f"/>`,
+    museum:g("#e9eef5","#cfd9e6")+`<polygon points="12,40 50,18 88,40" fill="#8a96a8"/><rect x="14" y="40" width="72" height="6" fill="#a7b2c2"/>`+[20,34,48,62,76].map(x=>`<rect x="${x}" y="46" width="6" height="34" fill="#fff"/>`).join("")+`<rect x="10" y="80" width="80" height="6" fill="#8a96a8"/><rect y="86" width="100" height="14" fill="#f4f7fb"/>`,
+    photo:g("#2b2b3a","#45455c")+`<rect x="30" y="16" width="40" height="72" rx="3" fill="#fff"/>`+[0,1,2,3].map(i=>`<rect x="34" y="${20+i*17}" width="32" height="14" fill="${["#f8b4c0","#a0d8ef","#ffe08a","#b8e0b0"][i]}"/><circle cx="${44+i%2*12}" cy="${27+i*17}" r="3" fill="#333" opacity=".5"/>`).join(""),
     hotel:g("#1e2a4a","#3b4a7a")+stars+`<rect x="28" y="28" width="44" height="62" fill="#2a2f45"/>`+win(32,33,38,50)+`<rect x="44" y="78" width="12" height="12" fill="#c9a24a"/>`+snow,
     market:g("#14213d","#2c3e70")+stars+`<path d="M0 30 Q25 40 50 30 T100 30" stroke="#ffd76a" stroke-width="1" fill="none" stroke-dasharray="1 4"/>`+[8,38,68].map(x=>`<polygon points="${x},62 ${x+12},48 ${x+24},62" fill="#b3261e"/><rect x="${x+2}" y="62" width="20" height="24" fill="#8a5a2b"/><rect x="${x+6}" y="68" width="12" height="8" fill="#ffd76a"/>`).join("")+snow,
     foodhall:g("#f6c177","#e08a4f")+`<ellipse cx="50" cy="68" rx="34" ry="10" fill="#fff"/><path d="M22 60 Q50 96 78 60 Z" fill="#fff"/><circle cx="42" cy="58" r="6" fill="#4a8f3a"/><circle cx="55" cy="56" r="7" fill="#d9534f"/><circle cx="62" cy="61" r="5" fill="#f2c94c"/><rect x="72" y="20" width="3" height="40" fill="#5b4636" transform="rotate(20 73 40)"/><rect x="78" y="20" width="3" height="40" fill="#5b4636" transform="rotate(20 79 40)"/>`,
@@ -120,12 +154,12 @@ const ART = (()=>{
     road:g("#9ec9f2","#e3f1fd")+`<path d="M0 70 Q50 60 100 70 V100 H0Z" fill="#f4f7fb"/><polygon points="40,62 60,62 100,100 0,100" fill="#4a4f5a"/><path d="M50 66 L50 72 M50 78 L50 86 M50 92 L50 100" stroke="#ffd76a" stroke-width="2"/><rect x="34" y="74" width="30" height="12" rx="4" fill="#b3261e"/><rect x="40" y="68" width="18" height="8" rx="3" fill="#b3261e"/><rect x="42" y="69.5" width="14" height="5" fill="#cfe6ff"/><circle cx="40" cy="86" r="3.5" fill="#111"/><circle cx="58" cy="86" r="3.5" fill="#111"/>`,
     lodge:g("#a7d3ff","#eef6ff")+`<polygon points="20,56 50,30 80,56" fill="#6d4c41"/><polygon points="18,58 50,28 82,58 78,58 50,33 22,58" fill="#f4f7fb"/><rect x="26" y="56" width="48" height="30" fill="#8d6e63"/><rect x="44" y="68" width="12" height="18" fill="#4e342e"/><rect x="30" y="62" width="10" height="8" fill="#ffd76a"/><rect x="60" y="62" width="10" height="8" fill="#ffd76a"/><polygon points="6,86 12,64 18,86" fill="#2e7d32"/><polygon points="84,86 90,66 96,86" fill="#2e7d32"/>`+snow
   };
-  const map={cantlie:"hotel",figata:"bistro",campo:"deli",thali:"foodhall",ciccio:"bistro",lanzhou3:"foodhall",bonaventure:"hotel",doubletree:"hotel",zero1:"hotel",cantlie:"hotel",market:"market",rest:"rest",timeout:"foodhall",cappello:"skyline",hiatus:"skyline",none:"rest",palazo:"club",muzique:"club",voute:"club",soubois:"club",julep:"orange",crescent:"bar",plateau:"mountain",oratory:"oratory",biodome:"biodome",tubing:"tubing",bota:"spa",schwartz:"deli",lodge:"lodge",lexpress:"bistro",monarque:"bistro",banquise:"poutine",oldmtl:"oldmtl",wheel:"wheel",notredame:"basilica",jeantalon:"jeantalon",cappellol:"skyline",olive:"foodhall",timeoutl:"foodhall",reso:"underground",biodome3:"biodome",resthotel:"rest",aura:"aura",marketnight:"market",banquise3:"poutine",lexpress3:"bistro",monarque3:"bistro",roadlunch:"road",julep4:"orange",bagels:"bagel"};
+  const map={"cantlie": "hotel", "market": "market", "icono1": "icecream", "icono2": "icecream", "brasseurs1": "bar", "brasseurs2": "bar", "brasseurs3": "bar", "skip1": "rest", "figata": "bistro", "none": "rest", "julep": "orange", "palazo": "club", "muzique": "club", "voute": "club", "crescent": "bar", "fairmount": "bagel", "stviateur": "bagel", "arthurs2": "foodhall", "arthurs3": "foodhall", "olimpico": "coffee", "skip2": "rest", "mileend": "shop", "schwartz": "deli", "banquise": "poutine", "banquise3": "poutine", "mountoratory": "oratory", "mano": "bistro", "manol": "bistro", "thali": "foodhall", "thali3": "foodhall", "lexpress": "bistro", "cafe3": "coffee", "olive": "foodhall", "oldmtl": "oldmtl", "wheel": "wheel", "notredame": "basilica", "skip3": "oldmtl", "timeoutl": "foodhall", "ciccio": "bistro", "effigy": "photo", "biodome3": "biodome", "tubing": "tubing", "bota": "spa", "resthotel": "rest", "lumino2": "market", "aura": "aura", "monarque3": "bistro", "mmfa": "museum", "shop4": "underground", "both4": "orange", "royal4": "coffee", "julep4": "orange", "roaddin": "road"};
   let n=0;
   return id=>{let s=k[map[id]];if(!s)return "";const u="g"+(++n);s=s.replace('id="G"','id="'+u+'"').replace('url(#G)','url(#'+u+')');return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;};
 })();
 
-const PLACES = {"market": "Grand Marché de Noël Place des Festivals Montréal", "palazo": "Palazo 3435 Saint-Laurent Montréal", "muzique": "Muzique nightclub Montréal", "voute": "La Voûte Montréal", "soubois": "Soubois Montréal", "crescent": "Crescent Street Montréal", "plateau": "Kondiaronk Belvedere Mount Royal", "oratory": "Saint Joseph's Oratory Montréal", "biodome": "Biodôme de Montréal", "tubing": "Versant Avila glissades sur tubes Piedmont", "bota": "Bota Bota spa-sur-l'eau Montréal", "schwartz": "Schwartz's Deli Montréal", "lodge": "Rue Principale Saint-Sauveur", "lexpress": "L'Express restaurant Montréal", "banquise": "La Banquise Montréal", "oldmtl": "Place Jacques-Cartier Montréal", "wheel": "La Grande Roue de Montréal", "notredame": "Notre-Dame Basilica Montréal", "jeantalon": "Marché Jean-Talon Montréal", "olive": "Olive et Gourmando Montréal", "timeoutl": "Time Out Market Montréal", "reso": "Underground City RÉSO Montréal", "biodome3": "Biodôme de Montréal", "aura": "Notre-Dame Basilica Montréal", "marketnight": "Place des Festivals Montréal", "banquise3": "La Banquise Montréal", "lexpress3": "L'Express restaurant Montréal", "monarque3": "Monarque Montréal", "roadlunch": "Kingston Ontario downtown", "bagels": "Fairmount Bagel Montréal", "bonaventure": "Hotel Bonaventure Montreal", "doubletree": "DoubleTree by Hilton Montreal", "zero1": "Hotel Zero 1 Montreal", "cantlie": "Hotel Le Cantlie Suites Montreal", "figata": "Figata restaurant Montréal Saint-Henri", "campo": "Le Campo Montréal De Maisonneuve", "thali": "Thali Cuisine Indienne Montréal rue Saint-Marc", "ciccio": "Ciccio's Montréal McGill College", "lanzhou3": "Nouilles de Lan Zhou Montréal"};
+const PLACES = {"market": "Place des Festivals Montréal", "icono1": "Iconoglace 1419 Rue Clark Montréal", "icono2": "Iconoglace 50 Avenue Laurier Ouest Montréal", "brasseurs1": "3 Brasseurs Sainte-Catherine Montréal", "brasseurs2": "3 Brasseurs Sainte-Catherine Montréal", "brasseurs3": "3 Brasseurs Sainte-Catherine Montréal", "figata": "Figata restaurant Montréal Saint-Henri", "julep": "Gibeau Orange Julep Montréal", "palazo": "Palazo 3435 Saint-Laurent Montréal", "muzique": "Muzique nightclub Montréal", "voute": "La Voûte Montréal", "crescent": "Crescent Street Montréal", "fairmount": "Fairmount Bagel Montréal", "stviateur": "St-Viateur Bagel Montréal", "arthurs2": "Arthur's Nosh Bar 4621 Notre-Dame O Montréal", "arthurs3": "Arthur's Nosh Bar 4621 Notre-Dame O Montréal", "olimpico": "Café Olimpico 124 St-Viateur O Montréal", "mileend": "RUSE Boutique 5141 Saint-Laurent Montréal", "schwartz": "Schwartz's Deli Montréal", "banquise": "La Banquise Montréal", "banquise3": "La Banquise Montréal", "mountoratory": "Kondiaronk Belvedere Mount Royal", "mano": "Mano Cornuto 988 Rue Ottawa Montréal", "manol": "Mano Cornuto 988 Rue Ottawa Montréal", "thali": "Thali Cuisine Indienne Montréal rue Saint-Marc", "thali3": "Thali Cuisine Indienne Montréal rue Saint-Marc", "lexpress": "L'Express restaurant Montréal", "olive": "Olive et Gourmando Montréal", "oldmtl": "Place Jacques-Cartier Montréal", "wheel": "La Grande Roue de Montréal", "notredame": "Notre-Dame Basilica Montréal", "timeoutl": "Time Out Market Montréal", "ciccio": "Ciccio's Montréal McGill College", "effigy": "Effigy photo booth Montréal", "biodome3": "Biodôme de Montréal", "tubing": "Versant Avila glissades sur tubes Piedmont", "bota": "Bota Bota spa-sur-l'eau Montréal", "lumino2": "LUMINO Quartier des spectacles Montréal", "aura": "Notre-Dame Basilica Montréal", "monarque3": "Monarque Montréal", "mmfa": "Montreal Museum of Fine Arts", "shop4": "Sainte-Catherine Street Montréal", "both4": "Royalmount Montréal", "royal4": "Royalmount Montréal", "julep4": "Gibeau Orange Julep Montréal", "roaddin": "Kingston Ontario downtown"};
 const HOTEL_HTML = () => `
   <div class="booked">
     <div class="booked-top">
@@ -145,9 +179,9 @@ const HOTEL_HTML = () => `
     </table>
   </div>`;
 const money2 = n => "$" + n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-const TRAVEL = {"market": "Walk ~18 min · Drive ~6 min", "palazo": "Walk ~25 min · Drive ~8 min", "muzique": "Walk ~30 min · Drive ~9 min", "voute": "Walk ~25 min · Drive ~8 min", "soubois": "Walk ~4 min · Drive ~2 min", "crescent": "Walk ~6 min · Drive ~2 min", "julep": "Drive ~15 min", "plateau": "Walk ~35 min · Drive ~10 min", "oratory": "Walk ~45 min · Drive ~10 min", "biodome": "Drive ~18 min", "tubing": "Drive ~60 min", "bota": "Walk ~30 min · Drive ~10 min", "schwartz": "Walk ~35 min · Drive ~10 min", "lodge": "Drive ~60 min", "lexpress": "Walk ~40 min · Drive ~10 min", "banquise": "Walk ~50 min · Drive ~12 min", "oldmtl": "Walk ~30 min · Drive ~10 min", "wheel": "Walk ~33 min · Drive ~10 min", "notredame": "Walk ~25 min · Drive ~8 min", "jeantalon": "Drive ~18 min", "olive": "Walk ~28 min · Drive ~9 min", "timeoutl": "Walk ~10 min · Drive ~5 min", "reso": "Walk ~6 min", "biodome3": "Drive ~18 min", "aura": "Walk ~25 min · Drive ~8 min", "marketnight": "Walk ~18 min · Drive ~6 min", "banquise3": "Walk ~50 min · Drive ~12 min", "lexpress3": "Walk ~40 min · Drive ~10 min", "monarque3": "Walk ~25 min · Drive ~8 min", "julep4": "Drive ~15 min", "bagels": "Drive ~12 min", "figata": "Walk ~50 min · Drive ~10 min", "campo": "Walk ~3 min · Drive ~2 min", "thali": "Walk ~15 min · Drive ~5 min", "ciccio": "Walk ~8 min · Drive ~3 min", "lanzhou3": "Walk ~25 min · Drive ~8 min"};
+const TRAVEL = {"market": "Walk ~18 min · Drive ~6 min", "icono1": "2 min walk from the market", "brasseurs1": "Walk ~8 min from the market", "figata": "Drive ~10 min", "julep": "Drive ~15 min", "palazo": "Walk ~25 min · Drive ~8 min", "muzique": "Drive ~9 min", "voute": "Drive ~8 min", "crescent": "Walk ~6 min", "fairmount": "Drive ~12 min", "stviateur": "Drive ~12 min", "arthurs2": "Drive ~12 min", "olimpico": "In Mile End", "mileend": "In Mile End, all walkable", "schwartz": "5 min drive from Mile End", "banquise": "8 min drive from Mile End", "icono2": "In Mile End", "mountoratory": "Drive ~10 min, then 7 min to the Oratory", "mano": "Drive ~8 min", "thali": "Walk ~15 min", "brasseurs2": "Walk ~8 min", "lexpress": "Drive ~10 min", "cafe3": "Walk ~3 min", "arthurs3": "Drive ~12 min", "olive": "Drive ~9 min", "oldmtl": "Drive ~10 min · Walk ~30 min", "wheel": "5 min walk from Place Jacques-Cartier", "notredame": "In Old Montreal", "manol": "10 min drive from the Old Port", "timeoutl": "Walk ~10 min", "ciccio": "Walk ~8 min", "effigy": "Downtown, check location", "biodome3": "Drive ~18 min", "tubing": "Drive ~60 min", "bota": "Drive ~10 min", "lumino2": "Walk ~18 min", "aura": "Drive ~8 min", "banquise3": "Drive ~12 min", "brasseurs3": "Walk ~8 min", "thali3": "Walk ~15 min", "monarque3": "Drive ~8 min", "mmfa": "Walk ~4 min", "shop4": "Walk ~5 min", "both4": "Drive ~15 min, on the way out", "royal4": "Drive ~15 min, on the way out", "julep4": "Drive ~15 min, on the way out", "roaddin": "~2.5 hrs from Montreal"};
 const RESERVE = {"hiatus": "https://www.opentable.ca/s?term=Hiatus%20Montreal&dateTime=2026-12-26T19%3A00&covers=2", "monarque": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-27T19%3A30&covers=2", "monarque3": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-28T19%3A30&covers=2", "soubois": "https://www.opentable.ca/s?term=Soubois%20Montreal&dateTime=2026-12-26T20%3A00&covers=2", "lexpress": "tel:+15148455333", "lexpress3": "tel:+15148455333"};
-const defaults = {d1pm:"market",d1din:"figata",d1night:"none",d2day:"plateau",d2lunch:"schwartz",d2din:"lexpress",d3am:"oldmtl",d3lunch:"olive",d3pm:"reso",d3eve:"aura",d3din:"banquise3",d4food:"roadlunch"};
+const defaults = {"d1pm": "market", "d1treat": "icono1", "d1din": "figata", "d1night": "none", "d2bfast": "fairmount", "d2coffee": "olimpico", "d2am": "mileend", "d2lunch": "banquise", "d2pm": "mountoratory", "d2din": "thali", "d3bfast": "cafe3", "d3am": "oldmtl", "d3wheel": "skip3", "d3lunch": "timeoutl", "d3pm": "effigy", "d3eve": "lumino2", "d3din": "banquise3", "d4am": "mmfa", "d4out": "royal4", "d4road": "roaddin"};
 const ALWAYS_BOOKED = ["figata"];
 // picks: one option per slot, plus _booked = ids marked as booked/confirmed
 function loadPicks(){
@@ -155,12 +189,13 @@ function loadPicks(){
   try{
     if(location.hash.length>1){
       p = {...p, ...JSON.parse(decodeURIComponent(atob(location.hash.slice(1))))};
-      localStorage.setItem("mtlPicks", JSON.stringify(p));   // a shared link becomes this device's plan
+      localStorage.setItem("mtlPicks2", JSON.stringify(p));   // a shared link becomes this device's plan
     } else {
-      const s = localStorage.getItem("mtlPicks"); if(s) p = {...p, ...JSON.parse(s)};
+      const s = localStorage.getItem("mtlPicks2"); if(s) p = {...p, ...JSON.parse(s)};
     }
   }catch(e){}
-  // locked slots always use their locked option
+  // drop picks that no longer exist; locked slots always use their locked option
+  plan.forEach(day=>day.slots.forEach(s=>{ if(!s.opts.some(o=>o.id===p[s.id])) p[s.id]=defaults[s.id]||s.opts[0].id; }));
   plan.forEach(day=>day.slots.forEach(s=>{ if(s.locked) p[s.id]=s.opts[0].id; }));
   if(!Array.isArray(p._booked)) p._booked=[];
   ALWAYS_BOOKED.forEach(id=>{ if(!p._booked.includes(id)) p._booked.push(id); });
@@ -173,14 +208,15 @@ const $ = s => document.querySelector(s);
 const money = n => "$" + Math.round(n).toLocaleString();
 
 const shareHash = () => "#" + btoa(encodeURIComponent(JSON.stringify(picks)));
-function save(){ try{localStorage.setItem("mtlPicks",JSON.stringify(picks));}catch(e){} try{history.replaceState(null,"",location.pathname+shareHash());}catch(e){} }
+function save(){ try{localStorage.setItem("mtlPicks2",JSON.stringify(picks));}catch(e){} try{history.replaceState(null,"",location.pathname+shareHash());}catch(e){} }
 
 // when each slot happens (itinerary page)
-const SLOT_TIME = {d1pm:"4:00 PM", d1din:"8:45 PM", d1night:"10:45 PM", d2day:"10:30 AM", d2lunch:"2:30 PM", d2din:"8:00 PM",
-  d3am:"9:30 AM", d3lunch:"12:30 PM", d3pm:"2:30 PM", d3eve:"6:00 PM", d3din:"8:00 PM", d4food:"11:00 AM"};
+const SLOT_TIME = {};
 
 // how each option gets booked: book = needs booking ahead, walk = just show up
 const BOOK = {
+  mano:{how:"Reserve a table online", link:"https://www.google.com/search?q=Mano+Cornuto+Montreal+reservation"},
+  mmfa:{how:"Book a timed ticket for the Chiharu Shiota exhibition", link:"https://www.mbam.qc.ca/en/tickets/"},
   figata:{how:"Booked: Sat Dec 26, 8:45 PM, table for 2", link:"https://www.google.com/maps/search/?api=1&query=Figata%20restaurant%20Montreal"},
   hiatus:{how:"Reserve a table", link:RESERVE.hiatus},
   soubois:{how:"Reserve a table", link:RESERVE.soubois},
@@ -201,6 +237,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 24", "Itinerary rebuilt around the sightseeing list: Christmas Market + LUMINO Saturday; Mile End, Mount Royal and the Oratory Sunday; Old Montreal, Old Port and downtown Monday; Fine Arts Museum and Royalmount Tuesday. New food picks: bagels, Café Olimpico, Iconoglace, Arthur's, Mano Cornuto, 3 Brasseurs."],
   ["Dec 24", "Budget cap raised to $850 per person."],
   ["Dec 24", "Rental car booked: Pearson pickup Sat Dec 26 8:30 AM, return Tue Dec 29 9:00 PM, $247.42 total. Gas budget set to $200."],
   ["Dec 20", "Figata booked for Sat Dec 26 at 8:45 PM. Restaurants rebalanced: mostly good-value spots, with Monarque kept as the one optional splurge."],

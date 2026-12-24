@@ -70,7 +70,7 @@
 
 <footer>Times are a guide. Walk and drive times are from the hotel and don't include traffic or parking. Prices are estimates in CAD.</footer>
 
-<script src="data.js?v=20261224b"></script>
+<script src="data.js?v=20261224c"></script>
 <script>
 const pick = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s.opts.find(o=>o.id===picks[id]) || s.opts[0]; };
 
@@ -85,38 +85,49 @@ function ev(time, title, desc, id, quiet){
   return `<li class="ev${quiet?" quiet":""}"><div class="time">${time}</div><div class="row">${art?`<div class="pic">${art}</div>`:""}<div><div class="t">${t}</div>${d?`<div class="d">${d}</div>`:""}${tags.length?`<div class="meta">${tags.join("")}</div>`:""}</div></div></li>`;
 }
 
+const go = (time, title, desc) => ev(time, title, desc, null, true);
 const DAYS = [
-  {title:"Sat Dec 26", sub:"Drive day + first night", ev:()=>[
-    ev("8:30 AM","Pick up the rental car at Pearson","Toronto Pearson (YYZ), 5990 Airport Rd. Booked, unlimited km. Counter: 905-676-1100.",null,true),
-    ev("9:00 AM","Hit the road","Take the 401 East all the way. It becomes the A-20 at the Quebec border. No tolls. About 6 hours with stops.",null,true),
-    ev("12:00 PM","Lunch stop in Kingston","Roughly halfway. Stretch your legs.",null,true),
-    ev("2:00 PM","Gas up in Cornwall","Last Ontario stop. Gas is usually cheaper here than in Quebec.",null,true),
-    ev("3:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Valet the car and drop the bags. Check-in time is on your booking.",null,true),
-    ev(SLOT_TIME.d1pm,"","", "d1pm"),
-    ev(SLOT_TIME.d1din,"","", "d1din"),
-    ev(SLOT_TIME.d1night,"","", "d1night")
+  {title:"Sat Dec 26", sub:"Drive day · Christmas Market + LUMINO · Figata", ev:()=>[
+    go("8:30 AM","Pick up the rental car at Pearson","Toronto Pearson (YYZ), 5990 Airport Rd. Booked, unlimited km. Counter: 905-676-1100."),
+    go("9:00 AM","Hit the road","401 East all the way; it becomes the A-20 at the Quebec border. No tolls. About 5.5 to 6 hours with stops."),
+    go("12:00 PM","Lunch stop in Kingston","Roughly halfway (about 2.5 hrs in)."),
+    go("2:00 PM","Gas up in Cornwall","Last Ontario stop, usually cheaper than Quebec. About 1 hr 15 min left to Montreal."),
+    go("3:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Valet the car and drop the bags. You won't need the car again until tomorrow."),
+    ev("4:00 PM","","","d1pm"),
+    ev("7:00 PM","","","d1treat"),
+    go("8:15 PM","Head to Figata","Uber or drive from the Quartier des spectacles to Saint-Henri: about 12 min."),
+    ev("8:45 PM","","","d1din"),
+    ev("10:45 PM","","","d1night")
   ]},
-  {title:"Sun Dec 27", sub:"Explore day", ev:()=>[
-    ev("9:00 AM","Breakfast near the hotel","Universel Déjeuner & Grillade is about a minute's walk, or grab coffee on Sherbrooke.",null,true),
-    ev(SLOT_TIME.d2day,"","", "d2day"),
-    ev(SLOT_TIME.d2lunch,"","", "d2lunch"),
-    ev("5:00 PM","Back to the hotel","Warm up and get ready for dinner.",null,true),
-    ev(SLOT_TIME.d2din,"","", "d2din")
+  {title:"Sun Dec 27", sub:"Mile End · Mount Royal · Saint Joseph's Oratory", ev:()=>[
+    go("8:45 AM","Get the car from valet","Today is a short driving loop: hotel to Mile End (12 min), Mile End to Mount Royal (10 min), Mount Royal to the Oratory (7 min), back to the hotel (10 min)."),
+    ev("9:00 AM","","","d2bfast"),
+    ev("10:00 AM","","","d2coffee"),
+    ev("10:30 AM","","","d2am"),
+    ev("1:00 PM","","","d2lunch"),
+    ev("2:30 PM","","","d2pm"),
+    go("5:00 PM","Back to the hotel","10 min drive. Warm up before dinner."),
+    ev("7:30 PM","","","d2din")
   ]},
-  {title:"Mon Dec 28", sub:"Old Montreal day", ev:()=>[
-    ev("9:00 AM","Breakfast near the hotel","",null,true),
-    ev("10:00 AM","","", "d3am"),
-    ev(SLOT_TIME.d3lunch,"","", "d3lunch"),
-    ev(SLOT_TIME.d3pm,"","", "d3pm"),
-    ev(SLOT_TIME.d3eve,"","", "d3eve"),
-    ev(SLOT_TIME.d3din,"","", "d3din")
+  {title:"Mon Dec 28", sub:"Old Montreal · Old Port · downtown", ev:()=>[
+    ev("9:00 AM","","","d3bfast"),
+    go("9:45 AM","Head to Old Montreal","10 min drive or Uber, or about 30 min on foot down through downtown. Parking near the Old Port runs about $20 for 2 hours."),
+    ev("10:00 AM","","","d3am"),
+    ev("11:30 AM","","","d3wheel"),
+    ev("1:00 PM","","","d3lunch"),
+    ev("2:30 PM","","","d3pm"),
+    ev("6:00 PM","","","d3eve"),
+    ev("8:00 PM","","","d3din")
   ]},
-  {title:"Tue Dec 29", sub:"Drive home", ev:()=>[
-    ev("9:00 AM","Breakfast and pack up","Check-out time is on your booking. Get the car back from valet.",null,true),
-    ev(SLOT_TIME.d4food,"","", "d4food"),
-    ev("2:00 PM","Kingston","Lunch or a quick stop to break up the drive.",null,true),
-    ev("~6:00 PM","Fill up the tank","Top up near Pearson if the rental needs to come back full.",null,true),
-    ev("By 9:00 PM","Return the rental car at Pearson","Drop-off at Toronto Pearson (YYZ) by 9:00 PM. Late returns can cost extra.",null,true)
+  {title:"Tue Dec 29", sub:"Fine Arts Museum · Royalmount · drive home", ev:()=>[
+    go("9:00 AM","Breakfast, pack up, check out","Leave the bags in the car or with the front desk."),
+    ev("10:00 AM","","","d4am"),
+    go("12:15 PM","Get the car and head out","Take Décarie north toward the 40; Royalmount and the Orange Julep are both right on the way."),
+    ev("12:30 PM","","","d4out"),
+    go("1:30 PM","Drive home","About 5.5 hrs to Pearson with a stop."),
+    ev("~5:00 PM","","","d4road"),
+    go("~7:30 PM","Fill up the tank","Top up near Pearson if the rental needs to come back full."),
+    go("By 9:00 PM","Return the rental car at Pearson","Drop-off at Toronto Pearson (YYZ) by 9:00 PM. Late returns can cost extra.")
   ]}
 ];
 
