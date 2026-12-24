@@ -67,6 +67,9 @@
   .bk .n{font-weight:600}
   .bk .h{font-size:13px;color:#4b5563;margin-top:2px}
   .bk .amt{margin-left:auto;text-align:right;white-space:nowrap;font-size:13px}
+  .mini.clear{background:#fff;border:1px solid var(--line);color:var(--accent);font-weight:700;text-transform:none;letter-spacing:0;vertical-align:middle}
+  .tag.none{background:#fff3dc;color:#b26a00;text-transform:none;letter-spacing:0;vertical-align:middle}
+  .hidnote{font-size:12.5px;color:var(--muted);margin:2px 0 0;font-style:italic}
   .mini{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#efeae2;margin-left:4px}
   .mini.go{background:#1d2330;color:#fff}
   .tag.lock{background:#1d2330;color:#fff;font-size:10.5px;vertical-align:middle;letter-spacing:.04em}
@@ -105,7 +108,7 @@
 </head>
 <body>
 
-<nav class="tabs"><a href="index.html" id="navItin">Itinerary</a><a href="plan.html" class="on">Plan &amp; bookings</a></nav>
+<nav class="tabs"><a href="index.html" id="navItin">Itinerary</a><a href="plan.html" class="on">Plan &amp; bookings</a><a href="fibill.html" id="navBill">Final bill</a></nav>
 <header><div class="wrap">
   <small>Montreal · Dec 26 to 29, 2026</small>
   <h1>Plan &amp; bookings</h1>
@@ -113,7 +116,7 @@
 </div></header>
 
 <div class="how"><ol>
-  <li>Booked and anchor stops are locked in. Tap one option in each other section. When you book something, hit <b>Mark as booked</b> in the checklist and the itinerary updates. Walk and drive times are from the hotel.</li>
+  <li>Booked and anchor stops are locked in. Pick a place once and it disappears from the other days; hit <b>Unselect</b> to free it up again. Tap one option in each other section. When you book something, hit <b>Mark as booked</b> in the checklist and the itinerary updates. Walk and drive times are from the hotel.</li>
   <li>Watch the bar at the bottom: it shows your cost <b>per person</b> against the $850 cap.</li>
   <li>Tap <b>Photos &amp; map</b> on any spot to see pictures and where it is.</li>
   <li>Hit <b>Share my picks</b> at the end to copy a link with your choices.</li>
@@ -153,7 +156,7 @@
 </div></div>
 <div class="toast" id="toast">Link copied</div>
 
-<script src="data.js?v=20261224d"></script>
+<script src="data.js?v=20261224e"></script>
 <script>
 
 function render(){
@@ -173,7 +176,11 @@ function render(){
         c.innerHTML=`<div class="pic">${ART(o.id)}</div><div class="opt-body"><div class="t">${o.t}</div><div class="d">${o.d}</div><div class="meta">${o.cost?`<span class="tag price">${money(o.cost)} pp</span>`:`<span class="tag free">Free</span>`}${TRAVEL[o.id]?`<span class="tag travel">${TRAVEL[o.id]}</span>`:""}${o.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`;
         opts.appendChild(c); s.appendChild(opts); el.appendChild(s); return;
       }
+      if(picks[slot.id]) s.innerHTML = `<h3>${slot.label} <button class="mini clear" data-clear="${slot.id}">Unselect</button></h3>`;
+      else s.innerHTML = `<h3>${slot.label} <span class="tag none">Nothing picked</span></h3>`;
+      let hidden=0;
       slot.opts.forEach(o=>{
+        if(takenElsewhere(slot.id,o.id)){ hidden++; return; }
         const lab = document.createElement("label");
         lab.className = "opt" + (picks[slot.id]===o.id?" sel":"");
         const price = o.cost===0?`<span class="tag free">Free</span>`:`<span class="tag price">${money(o.cost)} pp</span>`;
@@ -183,7 +190,9 @@ function render(){
         lab.querySelector("input").addEventListener("change",()=>{picks[slot.id]=o.id;save();render();});
         opts.appendChild(lab);
       });
+      if(hidden){ const n=document.createElement("p"); n.className="hidnote"; n.textContent=`${hidden} option${hidden>1?"s":""} hidden because ${hidden>1?"they're":"it's"} already picked on another day. Unselect it there to bring it back here.`; opts.appendChild(n); }
       s.appendChild(opts); el.appendChild(s);
+      const cb=s.querySelector("[data-clear]"); if(cb) cb.onclick=(e)=>{e.preventDefault();picks[slot.id]="";save();render();};
     });
     app.appendChild(el);
   });
@@ -229,7 +238,7 @@ function renderBookings(){
   $("#bookList").innerHTML=items.join("");
   document.querySelectorAll("[data-book]").forEach(x=>x.onclick=()=>{picks._booked=[...new Set([...picks._booked,x.dataset.book])];save();update();});
   document.querySelectorAll("[data-unbook]").forEach(x=>x.onclick=()=>{picks._booked=picks._booked.filter(i=>i!==x.dataset.unbook);save();update();});
-  const it=$("#itinBtn"), nv=$("#navItin"); const h="index.html"+shareHash(); if(it) it.href=h; if(nv) nv.href=h;
+  const it=$("#itinBtn"), nv=$("#navItin"), nb=$("#navBill"); const h="index.html"+shareHash(); if(it) it.href=h; if(nv) nv.href=h; if(nb) nb.href="fibill.html"+shareHash();
 }
 $("#updates").innerHTML = UPDATES.map(([d,t])=>`<li><b>${d}</b>${t}</li>`).join("");
 $("#shareBtn").addEventListener("click",()=>{

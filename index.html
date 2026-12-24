@@ -43,12 +43,16 @@
   .tag.book{background:#fde7d6;color:#9a3412;font-weight:600}
   .tag.done{background:var(--ok-soft);color:var(--ok);font-weight:600}
   .ev.quiet .t{font-weight:500}
+  .ev.open .t{color:#b26a00;font-weight:600}
+  .ev.open a{color:var(--accent);font-weight:600}
+  .sum{padding:10px 16px;font-size:13.5px;background:#fff;border-bottom:1px solid var(--line);color:#374151}
+  .sum .spend{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
   .cta{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px;margin:18px 0}
   footer{color:var(--muted);font-size:12.5px;max-width:760px;margin:0 auto;padding:0 14px 30px}
 </style>
 </head>
 <body>
-<nav class="tabs"><a href="index.html" class="on">Itinerary</a><a href="plan.html" id="navPlan">Plan &amp; bookings</a></nav>
+<nav class="tabs"><a href="index.html" class="on">Itinerary</a><a href="plan.html" id="navPlan">Plan &amp; bookings</a><a href="fibill.html" id="navBill">Final bill</a></nav>
 
 <header><div class="wrap">
   <small>Road trip for two</small>
@@ -70,12 +74,14 @@
 
 <footer>Times are a guide. Walk and drive times are from the hotel and don't include traffic or parking. Prices are estimates in CAD.</footer>
 
-<script src="data.js?v=20261224d"></script>
+<script src="data.js?v=20261224e"></script>
 <script>
-const pick = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s.opts.find(o=>o.id===picks[id]) || s.opts[0]; };
+const slotById = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s; };
+const pick = id => pickedOpt(slotById(id));
 
 function ev(time, title, desc, id, quiet){
   const o = id ? pick(id) : null;
+  if(id && !o){ const sl=slotById(id); return `<li class="ev open"><div class="time">${time}</div><div><div class="t">Open: ${sl.label.split(" · ")[0]}</div><div class="d">Nothing picked yet. <a href="plan.html${shareHash()}">Pick something</a> or keep it as free time.</div></div></li>`; }
   const t = o ? o.t : title, d = o ? o.d : desc, key = o ? o.id : null;
   const tags = [];
   if(key && TRAVEL[key]) tags.push(`<span class="tag travel">${TRAVEL[key]}</span>`);
@@ -131,15 +137,20 @@ const DAYS = [
   ]}
 ];
 
-function totalPP(){ let t=FIXED; plan.forEach(d=>d.slots.forEach(s=>{const o=s.opts.find(x=>x.id===picks[s.id]); if(o) t+=o.cost;})); return t; }
 
 function draw(){
 document.getElementById("hotel").innerHTML = `<div class="pic">${ART("cantlie")}</div><div><div class="t">Hotel Le Cantlie Suites <span class="tag done">Booked</span></div><div class="d">1110 Sherbrooke St W · Sat Dec 26 to Tue Dec 29 · Near the Fine Arts Museum, McGill and Mount Royal</div><div class="meta"><a class="tag photo" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Hotel Le Cantlie Suites Montreal")}">Photos &amp; map</a></div></div>`;
-document.getElementById("days").innerHTML = DAYS.map(d=>`<section class="day"><div class="day-head"><h2>${d.title}</h2><span>${d.sub}</span></div><ol class="tl">${d.ev().join("")}</ol></section>`).join("");
+document.getElementById("days").innerHTML = DAYS.map(d=>{
+  const pd = plan.find(p=>p.title===d.title);
+  const picksToday = pd ? pd.slots.map(s=>pickedOpt(s)).filter(o=>o && !SKIPS.includes(o.id)) : [];
+  const spend = picksToday.reduce((a,o)=>a+o.cost,0);
+  const summary = picksToday.length ? `<div class="sum"><b>Today at a glance:</b> ${picksToday.map(o=>o.t.split(":")[0].split(" (")[0]).join(" → ")}<span class="spend">Food + activities: ${money(spend)} pp</span></div>` : "";
+  return `<section class="day"><div class="day-head"><h2>${d.title}</h2><span>${d.sub}</span></div>${summary}<ol class="tl">${d.ev().join("")}</ol></section>`;
+}).join("");
 document.getElementById("pp").textContent = money(totalPP());
-let todo=0; plan.forEach(d=>d.slots.forEach(s=>{ if(BOOK[picks[s.id]] && !isBooked(picks[s.id])) todo++; }));
+let todo=0; plan.forEach(d=>d.slots.forEach(s=>{ const id=picks[s.id]; if(id && BOOK[id] && !isBooked(id)) todo++; }));
 document.getElementById("todo").textContent = todo;
-const h = "plan.html"+shareHash(); document.getElementById("planBtn").href=h; document.getElementById("navPlan").href=h;
+const h = "plan.html"+shareHash(); document.getElementById("planBtn").href=h; document.getElementById("navPlan").href=h; document.getElementById("navBill").href="fibill.html"+shareHash();
 }
 draw();
 // refresh when coming back from the plan page or when picks change in another tab

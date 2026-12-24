@@ -181,7 +181,7 @@ const HOTEL_HTML = () => `
 const money2 = n => "$" + n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const TRAVEL = {"market": "Walk ~18 min · Drive ~6 min", "icono1": "2 min walk from the market", "brasseurs1": "Walk ~8 min from the market", "figata": "Drive ~10 min", "julep": "Drive ~15 min", "palazo": "Walk ~25 min · Drive ~8 min", "muzique": "Drive ~9 min", "voute": "Drive ~8 min", "crescent": "Walk ~6 min", "fairmount": "Drive ~12 min", "stviateur": "Drive ~12 min", "arthurs2": "Drive ~12 min", "olimpico": "In Mile End", "mileend": "In Mile End, all walkable", "schwartz": "5 min drive from Mile End", "banquise": "8 min drive from Mile End", "icono2": "In Mile End", "mountoratory": "Drive ~10 min, then 7 min to the Oratory", "mano": "Drive ~8 min", "thali": "Walk ~15 min", "brasseurs2": "Walk ~8 min", "lexpress": "Drive ~10 min", "cafe3": "Walk ~3 min", "arthurs3": "Drive ~12 min", "olive": "Drive ~9 min", "oldmtl": "Drive ~10 min · Walk ~30 min", "wheel": "5 min walk from Place Jacques-Cartier", "notredame": "In Old Montreal", "manol": "10 min drive from the Old Port", "timeoutl": "Walk ~10 min", "ciccio": "Walk ~8 min", "effigy": "Downtown, check location", "biodome3": "Drive ~18 min", "tubing": "Drive ~60 min", "bota": "Drive ~10 min", "lumino2": "Walk ~18 min", "aura": "Drive ~8 min", "banquise3": "Drive ~12 min", "brasseurs3": "Walk ~8 min", "thali3": "Walk ~15 min", "monarque3": "Drive ~8 min", "mmfa": "Walk ~4 min", "shop4": "Walk ~5 min", "both4": "Drive ~15 min, on the way out", "royal4": "Drive ~15 min, on the way out", "julep4": "Drive ~15 min, on the way out", "roaddin": "~2.5 hrs from Montreal"};
 const RESERVE = {"hiatus": "https://www.opentable.ca/s?term=Hiatus%20Montreal&dateTime=2026-12-26T19%3A00&covers=2", "monarque": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-27T19%3A30&covers=2", "monarque3": "https://www.opentable.ca/s?term=Monarque%20Montreal&dateTime=2026-12-28T19%3A30&covers=2", "soubois": "https://www.opentable.ca/s?term=Soubois%20Montreal&dateTime=2026-12-26T20%3A00&covers=2", "lexpress": "tel:+15148455333", "lexpress3": "tel:+15148455333"};
-const defaults = {"d1pm": "market", "d1treat": "icono1", "d1din": "figata", "d1night": "none", "d2bfast": "fairmount", "d2coffee": "olimpico", "d2am": "mileend", "d2lunch": "banquise", "d2pm": "mountoratory", "d2din": "thali", "d3bfast": "cafe3", "d3am": "oldmtl", "d3wheel": "skip3", "d3lunch": "timeoutl", "d3pm": "effigy", "d3eve": "lumino2", "d3din": "banquise3", "d4am": "mmfa", "d4out": "royal4", "d4road": "roaddin"};
+const defaults = {"d1pm": "market", "d1treat": "icono1", "d1din": "figata", "d1night": "none", "d2bfast": "fairmount", "d2coffee": "olimpico", "d2am": "mileend", "d2lunch": "schwartz", "d2pm": "mountoratory", "d2din": "thali", "d3bfast": "cafe3", "d3am": "oldmtl", "d3wheel": "skip3", "d3lunch": "timeoutl", "d3pm": "effigy", "d3eve": "lumino2", "d3din": "banquise3", "d4am": "mmfa", "d4out": "royal4", "d4road": "roaddin"};
 const ALWAYS_BOOKED = ["figata"];
 // picks: one option per slot, plus _booked = ids marked as booked/confirmed
 function loadPicks(){
@@ -195,14 +195,44 @@ function loadPicks(){
     }
   }catch(e){}
   // drop picks that no longer exist; locked slots always use their locked option
-  plan.forEach(day=>day.slots.forEach(s=>{ if(!s.opts.some(o=>o.id===p[s.id])) p[s.id]=defaults[s.id]||s.opts[0].id; }));
+  plan.forEach(day=>day.slots.forEach(s=>{ if(p[s.id]!=="" && !s.opts.some(o=>o.id===p[s.id])) p[s.id]=defaults[s.id]||""; }));
   plan.forEach(day=>day.slots.forEach(s=>{ if(s.locked) p[s.id]=s.opts[0].id; }));
+  // the same place can't be picked on two days: keep the first, clear the later one
+  const used=new Set(); const G={icono1:"iconoglace",icono2:"iconoglace",brasseurs1:"3b",brasseurs2:"3b",brasseurs3:"3b",arthurs2:"ar",arthurs3:"ar",banquise:"bq",banquise3:"bq",thali:"th",thali3:"th",mano:"mc",manol:"mc",julep:"oj",julep4:"oj",both4:"oj",royal4:"rm"};
+  plan.forEach(day=>day.slots.forEach(s=>{ const id=p[s.id]; if(!id||["skip1","skip2","skip3","none","resthotel"].includes(id)) return; const k=G[id]||id;
+    if(used.has(k)||(id==="both4"&&used.has("rm"))) p[s.id]=""; else { used.add(k); if(id==="both4") used.add("rm"); } }));
   if(!Array.isArray(p._booked)) p._booked=[];
   ALWAYS_BOOKED.forEach(id=>{ if(!p._booked.includes(id)) p._booked.push(id); });
   return p;
 }
 let picks = loadPicks();
 const isBooked = id => picks._booked.includes(id);
+
+// options that are the same place across days (pick it once, it disappears from the other days)
+const PLACE_GROUP = {icono1:"iconoglace",icono2:"iconoglace",brasseurs1:"3brasseurs",brasseurs2:"3brasseurs",brasseurs3:"3brasseurs",
+  arthurs2:"arthurs",arthurs3:"arthurs",banquise:"banquise",banquise3:"banquise",thali:"thali",thali3:"thali",mano:"mano",manol:"mano",
+  julep:"julep",julep4:"julep",both4:"julep",royal4:"royalmount"};
+const placeOf = id => PLACE_GROUP[id] || id;
+const SKIPS = ["skip1","skip2","skip3","none","resthotel"];   // "do nothing" options never block other days
+// is this option already picked in a different slot?
+function takenElsewhere(slotId, optId){
+  if(SKIPS.includes(optId)) return false;
+  const pl = placeOf(optId);
+  for(const d of plan) for(const s of d.slots){
+    if(s.id===slotId) continue;
+    const p = picks[s.id]; if(!p || SKIPS.includes(p)) continue;
+    if(placeOf(p)===pl) return true;
+    if(pl==="julep" && p==="both4") return true;
+    if((optId==="both4") && (placeOf(p)==="royalmount")) return true;
+    if(optId==="royal4" && p==="both4") return true;
+  }
+  return false;
+}
+const pickedOpt = s => s.opts.find(o=>o.id===picks[s.id]) || null;
+const FOOD_SLOT = /Breakfast|Coffee|Lunch|Dinner|dinner|treat/i;
+function allPicked(){ const out=[]; plan.forEach(d=>d.slots.forEach(s=>{ const o=pickedOpt(s); if(o) out.push({day:d,slot:s,o}); })); return out; }
+function totalPP(){ return FIXED + allPicked().reduce((a,x)=>a+x.o.cost,0); }
+
 
 const $ = s => document.querySelector(s);
 const money = n => "$" + Math.round(n).toLocaleString();
@@ -237,6 +267,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 24", "Picking a place on one day now hides it from the other days. Every slot has an Unselect button. New Final bill page."],
   ["Dec 24", "Parking moved from hotel valet (~$121) to Gestion ProPark, 2055 Rue Peel, $60 for the whole stay."],
   ["Dec 24", "Itinerary rebuilt around the sightseeing list: Christmas Market + LUMINO Saturday; Mile End, Mount Royal and the Oratory Sunday; Old Montreal, Old Port and downtown Monday; Fine Arts Museum and Royalmount Tuesday. New food picks: bagels, Café Olimpico, Iconoglace, Arthur's, Mano Cornuto, 3 Brasseurs."],
   ["Dec 24", "Budget cap raised to $850 per person."],
