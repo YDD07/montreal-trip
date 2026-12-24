@@ -70,7 +70,7 @@
 
 <footer>Times are a guide. Walk and drive times are from the hotel and don't include traffic or parking. Prices are estimates in CAD.</footer>
 
-<script src="data.js?v=20261224c"></script>
+<script src="data.js?v=20261224d"></script>
 <script>
 const pick = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s.opts.find(o=>o.id===picks[id]) || s.opts[0]; };
 
@@ -92,7 +92,7 @@ const DAYS = [
     go("9:00 AM","Hit the road","401 East all the way; it becomes the A-20 at the Quebec border. No tolls. About 5.5 to 6 hours with stops."),
     go("12:00 PM","Lunch stop in Kingston","Roughly halfway (about 2.5 hrs in)."),
     go("2:00 PM","Gas up in Cornwall","Last Ontario stop, usually cheaper than Quebec. About 1 hr 15 min left to Montreal."),
-    go("3:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Valet the car and drop the bags. You won't need the car again until tomorrow."),
+    go("3:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Drop the bags at the hotel, then park at Gestion ProPark, 2055 Rue Peel (about 3 min walk from the hotel, $60 for the whole stay). You won't need the car again until tomorrow."),
     ev("4:00 PM","","","d1pm"),
     ev("7:00 PM","","","d1treat"),
     go("8:15 PM","Head to Figata","Uber or drive from the Quartier des spectacles to Saint-Henri: about 12 min."),
@@ -100,7 +100,7 @@ const DAYS = [
     ev("10:45 PM","","","d1night")
   ]},
   {title:"Sun Dec 27", sub:"Mile End · Mount Royal · Saint Joseph's Oratory", ev:()=>[
-    go("8:45 AM","Get the car from valet","Today is a short driving loop: hotel to Mile End (12 min), Mile End to Mount Royal (10 min), Mount Royal to the Oratory (7 min), back to the hotel (10 min)."),
+    go("8:45 AM","Get the car from the ProPark lot (2055 Rue Peel)","Today is a short driving loop: hotel to Mile End (12 min), Mile End to Mount Royal (10 min), Mount Royal to the Oratory (7 min), back to the hotel (10 min)."),
     ev("9:00 AM","","","d2bfast"),
     ev("10:00 AM","","","d2coffee"),
     ev("10:30 AM","","","d2am"),
@@ -122,7 +122,7 @@ const DAYS = [
   {title:"Tue Dec 29", sub:"Fine Arts Museum · Royalmount · drive home", ev:()=>[
     go("9:00 AM","Breakfast, pack up, check out","Leave the bags in the car or with the front desk."),
     ev("10:00 AM","","","d4am"),
-    go("12:15 PM","Get the car and head out","Take Décarie north toward the 40; Royalmount and the Orange Julep are both right on the way."),
+    go("12:15 PM","Get the car from ProPark (2055 Rue Peel) and head out","Take Décarie north toward the 40; Royalmount and the Orange Julep are both right on the way."),
     ev("12:30 PM","","","d4out"),
     go("1:30 PM","Drive home","About 5.5 hrs to Pearson with a stop."),
     ev("~5:00 PM","","","d4road"),

@@ -1,7 +1,7 @@
 // Shared trip data for index.html (itinerary) and plan.html (plan & bookings)
 const CAP = 850;
 const HOTEL_TOTAL = 725.63;              // booked room total, 3 nights
-const PARK_TOTAL = 35*3*1.14975;         // valet $35/night + GST/QST, estimate
+const PARK_TOTAL = 60;                   // ProPark lot, 2055 Rue Peel, $60 for the whole stay
 const HOTEL_PP = (HOTEL_TOTAL + PARK_TOTAL)/2;
 const RENTAL_TOTAL = 247.42;             // rental car, Pearson Dec 26 8:30 AM to Dec 29 9:00 PM (booked)
 const GAS_TOTAL = 200;                   // gas budget for the round trip
@@ -174,7 +174,7 @@ const HOTEL_HTML = () => `
       <tr><th></th><th>Total (2 people)</th><th>Per person</th></tr>
       <tr><td>Room, 3 nights (paid)</td><td>${money2(HOTEL_TOTAL)}</td><td>${money2(HOTEL_TOTAL/2)}</td></tr>
       <tr><td>Per night</td><td>${money2(HOTEL_TOTAL/3)}</td><td>${money2(HOTEL_TOTAL/6)}</td></tr>
-      <tr><td>Valet parking, 3 nights at $35 + tax (estimate)</td><td>${money2(PARK_TOTAL)}</td><td>${money2(PARK_TOTAL/2)}</td></tr>
+      <tr><td>Parking: Gestion ProPark, 2055 Rue Peel ($60 for the stay)</td><td>${money2(PARK_TOTAL)}</td><td>${money2(PARK_TOTAL/2)}</td></tr>
       <tr class="tot"><td>Hotel total</td><td>${money2(HOTEL_TOTAL+PARK_TOTAL)}</td><td>${money2(HOTEL_PP)}</td></tr>
     </table>
   </div>`;
@@ -237,6 +237,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 24", "Parking moved from hotel valet (~$121) to Gestion ProPark, 2055 Rue Peel, $60 for the whole stay."],
   ["Dec 24", "Itinerary rebuilt around the sightseeing list: Christmas Market + LUMINO Saturday; Mile End, Mount Royal and the Oratory Sunday; Old Montreal, Old Port and downtown Monday; Fine Arts Museum and Royalmount Tuesday. New food picks: bagels, Café Olimpico, Iconoglace, Arthur's, Mano Cornuto, 3 Brasseurs."],
   ["Dec 24", "Budget cap raised to $850 per person."],
   ["Dec 24", "Rental car booked: Pearson pickup Sat Dec 26 8:30 AM, return Tue Dec 29 9:00 PM, $247.42 total. Gas budget set to $200."],

@@ -153,7 +153,7 @@
 </div></div>
 <div class="toast" id="toast">Link copied</div>
 
-<script src="data.js?v=20261224c"></script>
+<script src="data.js?v=20261224d"></script>
 <script>
 
 function render(){
@@ -216,7 +216,7 @@ function update(){
 
 function renderBookings(){
   const items=[];
-  items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Hotel</div><div class="n">Hotel Le Cantlie Suites, 3 nights + parking</div><span class="pill done">Booked ✓</span><div class="h">Room paid ${money2(HOTEL_TOTAL)}. Valet parking ~${money2(PARK_TOTAL)} paid at the hotel.</div></div><div class="amt"><b>${money2(HOTEL_PP)}</b> pp<br>${money2(HOTEL_PP*2)} for 2</div></div>`);
+  items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Hotel</div><div class="n">Hotel Le Cantlie Suites, 3 nights + parking</div><span class="pill done">Booked ✓</span><div class="h">Room paid ${money2(HOTEL_TOTAL)}. Parking at Gestion ProPark, 2055 Rue Peel (3 min walk): ${money2(PARK_TOTAL)} for the whole stay.</div></div><div class="amt"><b>${money2(HOTEL_PP)}</b> pp<br>${money2(HOTEL_PP*2)} for 2</div></div>`);
   items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Rental car</div><div class="n">Rental car, Toronto Pearson (YYZ)</div><span class="pill done">Booked ✓</span><div class="h">Pick up Sat Dec 26, 8:30 AM. Return Tue Dec 29, 9:00 PM. Base $176.00 + fees $42.96 + tax $28.46 = ${money2(RENTAL_TOTAL)}. Unlimited km.</div></div><div class="amt"><b>${money2(RENTAL_TOTAL/2)}</b> pp<br>${money2(RENTAL_TOTAL)} for 2</div></div>`);
   items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Gas</div><div class="n">Gas for the round trip</div><span class="pill walk">Budget</span><div class="h">$200 set aside. Fill up in Ontario where it's cheaper, and return the car with the tank as required.</div></div><div class="amt"><b>${money2(GAS_TOTAL/2)}</b> pp<br>${money2(GAS_TOTAL)} for 2</div></div>`);
   plan.forEach(day=>day.slots.forEach(slot=>{
