@@ -143,7 +143,7 @@
 </section>
 
 <footer>
-  All prices in CAD, per person, incl. tax and tip, estimated Dec 2026. Hotel, tubing and club prices move during the holidays, so confirm before booking. Fixed per person: gas ~$68, metro and misc ~$13.
+  All prices in CAD, per person, incl. tax and tip, estimated Dec 2026. Hotel, tubing and club prices move during the holidays, so confirm before booking. Fixed per person: hotel, rental car (booked), gas ($200 budget split 2 ways) and ~$13 metro and misc.
 </footer>
 
 <div class="bar"><div class="wrap">
@@ -153,7 +153,7 @@
 </div></div>
 <div class="toast" id="toast">Link copied</div>
 
-<script src="data.js?v=20261220b"></script>
+<script src="data.js?v=20261224"></script>
 <script>
 
 function render(){
@@ -198,7 +198,8 @@ function update(){
     rows.push(`<tr><td><b>${day.title}</b> · ${slot.label}<br>${o.t}</td><td>${o.cost?money(o.cost):"Free"}</td></tr>`);
   }));
   rows.unshift(`<tr><td><b>Hotel</b> · Le Cantlie Suites, 3 nights + parking</td><td>${money2(HOTEL_PP)}</td></tr>`);
-  rows.push(`<tr><td>Gas, metro and misc</td><td>${money(FIXED-HOTEL_PP)}</td></tr>`);
+  rows.splice(1,0,`<tr><td><b>Rental car</b> · Pearson, Dec 26 to 29 (booked)</td><td>${money2(RENTAL_TOTAL/2)}</td></tr>`,`<tr><td><b>Gas</b> · $200 budget</td><td>${money2(GAS_TOTAL/2)}</td></tr>`);
+  rows.push(`<tr><td>Metro and misc</td><td>${money(MISC_PP)}</td></tr>`);
   rows.push(`<tr class="total"><td>Total per person</td><td>${money(total)}</td></tr>`);
   $("#sumTable").innerHTML = rows.join("");
   renderBookings();
@@ -216,6 +217,8 @@ function update(){
 function renderBookings(){
   const items=[];
   items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Hotel</div><div class="n">Hotel Le Cantlie Suites, 3 nights + parking</div><span class="pill done">Booked ✓</span><div class="h">Room paid ${money2(HOTEL_TOTAL)}. Valet parking ~${money2(PARK_TOTAL)} paid at the hotel.</div></div><div class="amt"><b>${money2(HOTEL_PP)}</b> pp<br>${money2(HOTEL_PP*2)} for 2</div></div>`);
+  items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Rental car</div><div class="n">Rental car, Toronto Pearson (YYZ)</div><span class="pill done">Booked ✓</span><div class="h">Pick up Sat Dec 26, 8:30 AM. Return Tue Dec 29, 9:00 PM. Base $176.00 + fees $42.96 + tax $28.46 = ${money2(RENTAL_TOTAL)}. Unlimited km.</div></div><div class="amt"><b>${money2(RENTAL_TOTAL/2)}</b> pp<br>${money2(RENTAL_TOTAL)} for 2</div></div>`);
+  items.push(`<div class="bk"><div><div class="w">Dec 26 to 29 · Gas</div><div class="n">Gas for the round trip</div><span class="pill walk">Budget</span><div class="h">$200 set aside. Fill up in Ontario where it's cheaper, and return the car with the tank as required.</div></div><div class="amt"><b>${money2(GAS_TOTAL/2)}</b> pp<br>${money2(GAS_TOTAL)} for 2</div></div>`);
   plan.forEach(day=>day.slots.forEach(slot=>{
     const o=slot.opts.find(x=>x.id===picks[slot.id]); if(!o) return;
     const b=BOOK[o.id];

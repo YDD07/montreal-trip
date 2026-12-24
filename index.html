@@ -53,9 +53,10 @@
 <header><div class="wrap">
   <small>Road trip for two</small>
   <h1>Montreal · Dec 26 to 29, 2026</h1>
-  <p>Hour by hour, from leaving Brampton to getting home. Change any stop on the Plan &amp; bookings page.</p>
+  <p>Hour by hour, from picking up the rental at Pearson to dropping it back off. Change any stop on the Plan &amp; bookings page.</p>
   <div class="stats">
     <div class="stat"><b>3 nights</b>Le Cantlie Suites</div>
+    <div class="stat"><b>Rental car</b>Booked</div>
     <div class="stat"><b id="pp">$0</b>per person, est.</div>
     <div class="stat"><b id="todo">0</b>still to book</div>
   </div>
@@ -69,7 +70,7 @@
 
 <footer>Times are a guide. Walk and drive times are from the hotel and don't include traffic or parking. Prices are estimates in CAD.</footer>
 
-<script src="data.js?v=20261220b"></script>
+<script src="data.js?v=20261224"></script>
 <script>
 const pick = id => { for(const d of plan) for(const s of d.slots) if(s.id===id) return s.opts.find(o=>o.id===picks[id]) || s.opts[0]; };
 
@@ -86,10 +87,11 @@ function ev(time, title, desc, id, quiet){
 
 const DAYS = [
   {title:"Sat Dec 26", sub:"Drive day + first night", ev:()=>[
-    ev("8:00 AM","Leave Brampton","Take the 401 East all the way. It becomes the A-20 at the Quebec border. No tolls. About 6 hours with stops.",null,true),
-    ev("11:00 AM","Lunch stop in Kingston","Roughly halfway. Stretch your legs.",null,true),
-    ev("1:00 PM","Gas up in Cornwall","Last Ontario stop. Gas is usually cheaper here than in Quebec.",null,true),
-    ev("2:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Valet the car and drop the bags. Check-in time is on your booking.",null,true),
+    ev("8:30 AM","Pick up the rental car at Pearson","Toronto Pearson (YYZ), 5990 Airport Rd. Booked, unlimited km. Counter: 905-676-1100.",null,true),
+    ev("9:00 AM","Hit the road","Take the 401 East all the way. It becomes the A-20 at the Quebec border. No tolls. About 6 hours with stops.",null,true),
+    ev("12:00 PM","Lunch stop in Kingston","Roughly halfway. Stretch your legs.",null,true),
+    ev("2:00 PM","Gas up in Cornwall","Last Ontario stop. Gas is usually cheaper here than in Quebec.",null,true),
+    ev("3:30 PM","Arrive at Le Cantlie Suites","1110 Sherbrooke St W. Valet the car and drop the bags. Check-in time is on your booking.",null,true),
     ev(SLOT_TIME.d1pm,"","", "d1pm"),
     ev(SLOT_TIME.d1din,"","", "d1din"),
     ev(SLOT_TIME.d1night,"","", "d1night")
@@ -113,7 +115,8 @@ const DAYS = [
     ev("9:00 AM","Breakfast and pack up","Check-out time is on your booking. Get the car back from valet.",null,true),
     ev(SLOT_TIME.d4food,"","", "d4food"),
     ev("2:00 PM","Kingston","Lunch or a quick stop to break up the drive.",null,true),
-    ev("~6:00 PM","Home in Brampton","",null,true)
+    ev("~6:00 PM","Fill up the tank","Top up near Pearson if the rental needs to come back full.",null,true),
+    ev("By 9:00 PM","Return the rental car at Pearson","Drop-off at Toronto Pearson (YYZ) by 9:00 PM. Late returns can cost extra.",null,true)
   ]}
 ];
 

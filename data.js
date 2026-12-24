@@ -3,7 +3,10 @@ const CAP = 700;
 const HOTEL_TOTAL = 725.63;              // booked room total, 3 nights
 const PARK_TOTAL = 35*3*1.14975;         // valet $35/night + GST/QST, estimate
 const HOTEL_PP = (HOTEL_TOTAL + PARK_TOTAL)/2;
-const FIXED = 68 + 13 + HOTEL_PP; // gas + metro/misc + hotel per person
+const RENTAL_TOTAL = 247.42;             // rental car, Pearson Dec 26 8:30 AM to Dec 29 9:00 PM (booked)
+const GAS_TOTAL = 200;                   // gas budget for the round trip
+const MISC_PP = 13;                      // metro and misc per person
+const FIXED = GAS_TOTAL/2 + RENTAL_TOTAL/2 + MISC_PP + HOTEL_PP; // per person
 
 // cost = per person, CAD
 const plan = [
@@ -198,6 +201,7 @@ const BOOK = {
 
 // backend updates log (newest first)
 const UPDATES = [
+  ["Dec 24", "Rental car booked: Pearson pickup Sat Dec 26 8:30 AM, return Tue Dec 29 9:00 PM, $247.42 total. Gas budget set to $200."],
   ["Dec 20", "Figata booked for Sat Dec 26 at 8:45 PM. Restaurants rebalanced: mostly good-value spots, with Monarque kept as the one optional splurge."],
   ["Dec 20", "Christmas market locked in. Bookings can now be marked as done, and the itinerary follows them."],
   ["Dec 20", "Hotel booked: Le Cantlie Suites, Dec 26 to 29, $725.63 total."],
